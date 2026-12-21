@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SiliStack — the Moissanite Labs inference stack</title>
+<title>Stack — the Moissanite Labs inference stack</title>
 <meta name="description" content="Eight layers, one pinned dependency graph: lattice-quantized weights, zero-spill GPU kernels, Lean-verified codegen, recurrent dynamics on the 3-sphere, gradient-free adaptation and silicon telemetry. The open inference stack of Moissanite Labs, explained with its mathematics.">
 <meta name="theme-color" content="#04060d">
 <meta name="color-scheme" content="dark">
-<link rel="canonical" href="https://moissanite-labs.github.io/silistack/">
+<link rel="canonical" href="https://moissanite-labs.github.io/stack/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SiliStack — inference, rebuilt from the silicon up">
+<meta property="og:title" content="Stack — inference, rebuilt from the silicon up">
 <meta property="og:description" content="The open inference stack of Moissanite Labs: eight layers, every repository pinned, every layer explained with the mathematics and geometry it runs on.">
-<meta property="og:url" content="https://moissanite-labs.github.io/silistack/">
-<meta property="og:image" content="https://moissanite-labs.github.io/silistack/og-image.png">
+<meta property="og:url" content="https://moissanite-labs.github.io/stack/">
+<meta property="og:image" content="https://moissanite-labs.github.io/stack/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'self'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304060d'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%237dd3fc' stroke-width='1.8'/%3E%3Cpath d='M6 10l10 6 10-6M16 16v12' fill='none' stroke='%23c4b5fd' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%236ee7b7'/%3E%3C/svg%3E">
@@ -29,7 +29,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="SiliStack home">
+    <a class="brand" href="#top" aria-label="Stack home">
       <svg viewBox="0 0 34 34" aria-hidden="true">
         <defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset=".35" stop-color="#60a5fa"/><stop offset=".6" stop-color="#34d399"/><stop offset=".8" stop-color="#facc15"/><stop offset="1" stop-color="#fb7185"/></linearGradient></defs>
         <path d="M17 3l12 7v14l-12 7-12-7V10z" fill="#0a0f1c" stroke="url(#bg)" stroke-width="1.6"/>
@@ -37,7 +37,7 @@
         <circle cx="17" cy="17" r="2.2" fill="#f1f5ff"/>
       </svg>
       <span>
-        <span class="brand-name">SiliStack</span><br>
+        <span class="brand-name">Stack</span><br>
         <span class="brand-sub">Moissanite Labs · inference stack</span>
       </span>
     </a>
@@ -51,9 +51,9 @@
       <li><a href="#layer-8" data-group="reproduce">Reproduce</a></li>
       <li><a href="#math" data-group="math">Mathematics</a></li>
     </ul>
-    <a class="nav-cta" href="https://github.com/Moissanite-Labs/silistack" rel="noopener">
+    <a class="nav-cta" href="https://github.com/Moissanite-Labs/stack" rel="noopener">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"/></svg>
-      Moissanite-Labs/silistack
+      Moissanite-Labs/stack
     </a>
   </div>
 </header>
@@ -76,7 +76,7 @@
       <div>
         <div class="pill" style="--accent:#7dd3fc"><span class="dot"></span>Moissanite Labs <span class="sep">|</span> open inference stack <span class="sep">|</span> <span data-m="layer-count">8</span> layers · one pinned graph</div>
         <h1>Inference, rebuilt from the <span class="spectral">silicon up.</span></h1>
-        <p class="hero-lede">SiliStack is the map of everything Moissanite Labs is building so that capable language models run on far less: weights rounded onto error-correcting lattices, GPU kernels that never spill a register, code generators whose output is proved in Lean, recurrent dynamics on the 3-sphere, adaptation without backpropagation, and telemetry down at the silicon. Eight layers. Each one re-derives a piece of inference from mathematics instead of brute force.</p>
+        <p class="hero-lede">Stack is the map of everything Moissanite Labs is building so that capable language models run on far less: weights rounded onto error-correcting lattices, GPU kernels that never spill a register, code generators whose output is proved in Lean, recurrent dynamics on the 3-sphere, adaptation without backpropagation, and telemetry down at the silicon. Eight layers. Each one re-derives a piece of inference from mathematics instead of brute force.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#stack">Open the stack map
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -143,7 +143,7 @@
     <div id="stack-map" class="reveal" data-viz="dag" data-manifest>
       <p class="viz-status">Loading <code>stack_manifest.json</code>…</p>
     </div>
-    <noscript><p class="viz-status">The interactive map needs JavaScript. The same graph is in the <a class="link ext" href="https://github.com/Moissanite-Labs/silistack#end-to-end-stack-architecture-dag">README</a>.</p></noscript>
+    <noscript><p class="viz-status">The interactive map needs JavaScript. The same graph is in the <a class="link ext" href="https://github.com/Moissanite-Labs/stack#end-to-end-stack-architecture-dag">README</a>.</p></noscript>
   </div>
 </section>
 <section class="section layer" id="layer-1" data-spy="layers" style="--accent:var(--l1)">
@@ -154,9 +154,9 @@
         <div class="eyebrow">Layer 1 · Tokens &amp; contracts</div>
         <h2>Rule out the edge before blaming the weights.</h2>
         <p class="layer-lede">A language model is fed integers and graded by an average. Both steps happen outside the weights, and both can go wrong without an error message: a tokenizer drops the begin-of-sequence (BOS) token, two config files disagree about the chat template, an evaluation averages per-sequence losses where it should average per-token. The score moves, and it can pass for a model that quantization broke. The repository’s README reports one such case for the Gemma 4 tokenizer: a WikiText-2 loss of 11.10 nats without BOS against 4.65 with it (a nat is the unit of loss when logarithms are natural). It states that figure; it ships no harness that reproduces it.</p>
-        <p class="layer-lede"><code>silitok</code> writes those edge invariants down as contracts and enforces them fail-closed: on a violation it raises a typed error and stops, instead of scoring a subtly wrong prompt. It is standard-library Python with a matching C11/C++20 header and no dependencies. The same layer fixes the byte layout of a 262,144-token per-layer embedding table that stays in host RAM and is designed to reach the accelerator at most 16 rows at a time, through two alternating staging banks.</p>
+        <p class="layer-lede"><code>tok</code> writes those edge invariants down as contracts and enforces them fail-closed: on a violation it raises a typed error and stops, instead of scoring a subtly wrong prompt. It is standard-library Python with a matching C11/C++20 header and no dependencies. The same layer fixes the byte layout of a 262,144-token per-layer embedding table that stays in host RAM and is designed to reach the accelerator at most 16 rows at a time, through two alternating staging banks.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="silitok" href="https://github.com/Moissanite-Labs/silitok" rel="noopener">silitok <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="silitok" href="https://github.com/Moissanite-Labs/tok" rel="noopener">tok <span class="meta"></span></a>
         </div>
       </div>
     </header>
@@ -176,9 +176,9 @@
         <figure class="instrument">
           <div class="instrument-bar"><span class="lamp"></span><span class="title">Contract gate and loss meter</span><span>BOS guard + token-weighted NLL</span><span class="kind exact">exact</span></div>
           <div class="viz" data-viz="tokgate"></div>
-          <figcaption class="instrument-note">Two token rows go through a JavaScript port of silitok's begin-of-sequence (BOS) guard: Gemma 4 contract, BOS id 2, vocab 262,144, with the repo's own error codes. Surviving tokens feed its Neumaier-compensated token-weighted NLL accumulator and the <code>verify_no_mixing</code> check, which uses the repo's default tolerance of 1e-9. The logic is exact, but the tokenizer is a stand-in built from the repo's test mock and the per-token losses are slider values, not model outputs.</figcaption>
+          <figcaption class="instrument-note">Two token rows go through a JavaScript port of tok's begin-of-sequence (BOS) guard: Gemma 4 contract, BOS id 2, vocab 262,144, with the repo's own error codes. Surviving tokens feed its Neumaier-compensated token-weighted NLL accumulator and the <code>verify_no_mixing</code> check, which uses the repo's default tolerance of 1e-9. The logic is exact, but the tokenizer is a stand-in built from the repo's test mock and the per-token losses are slider values, not model outputs.</figcaption>
         </figure>
-        <pre class="codeblock" style="margin-top:16px" aria-label="The guard and the accumulator in Python"><span class="c"># every silitok error is a ValueError subclass carrying a [CODE]</span>
+        <pre class="codeblock" style="margin-top:16px" aria-label="The guard and the accumulator in Python"><span class="c"># every tok error is a ValueError subclass carrying a [CODE]</span>
 from silitok import (TokenWeightedNllAccumulator,
                      assert_sequence_has_bos)
 
@@ -199,7 +199,7 @@ acc.verify_no_mixing(2.0)  <span class="c"># [NLL_AGGREGATION_MIXING]</span></pr
         <figure class="instrument">
           <div class="instrument-bar"><span class="lamp"></span><span class="title">Ping-pong staging</span><span>262K PLE table to two banks</span><span class="kind exact">exact</span></div>
           <div class="viz" data-viz="pingpong"></div>
-          <figcaption class="instrument-note">This runs silitok's Gemma 4 per-layer embedding layout in your browser. A 4.375 GiB BF16 table (262,144 x 35 x 256 x 2 B) stays in host RAM. Each decode step gathers n x 17,920 B into bank <code>s mod 2</code> of two real 286,720-byte buffers while the 35 layers read the other bank, and a reuse of a busy bank is refused with the repo's DMA_BANK_HAZARD error. Byte counts, offsets and the 0-difference parity check against a direct lookup are exact. The timing is illustrated: the repo's streamer is a single-threaded Python reference with no real transfer, and its microsecond figure is an estimate from an assumed 16 GB/s link. The table rows are seeded stand-ins, not model weights.</figcaption>
+          <figcaption class="instrument-note">This runs tok's Gemma 4 per-layer embedding layout in your browser. A 4.375 GiB BF16 table (262,144 x 35 x 256 x 2 B) stays in host RAM. Each decode step gathers n x 17,920 B into bank <code>s mod 2</code> of two real 286,720-byte buffers while the 35 layers read the other bank, and a reuse of a busy bank is refused with the repo's DMA_BANK_HAZARD error. Byte counts, offsets and the 0-difference parity check against a direct lookup are exact. The timing is illustrated: the repo's streamer is a single-threaded Python reference with no real transfer, and its microsecond figure is an estimate from an assumed 16 GB/s link. The table rows are seeded stand-ins, not model weights.</figcaption>
         </figure>
         <pre class="codeblock" style="margin-top:16px" aria-label="Layout command and an excerpt of its output"><span class="c"># Python 3.11+, standard library only</span>
 <span class="p">$ </span>python3 -I -B silitok/cli.py ple-layout   <span class="c"># excerpt</span>
@@ -231,11 +231,11 @@ acc.verify_no_mixing(2.0)  <span class="c"># [NLL_AGGREGATION_MIXING]</span></pr
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">4.375 GiB</div><div class="fact-k">per-layer embedding table, kept in host RAM by design</div><div class="fact-c">262,144 × 35 × 256 BF16 = 4,697,620,480 B. Layout arithmetic checked as an integer identity in the Python, C and C++ tests; never allocated there. <a class="link ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/silitok/cpu_ple.py" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">573,440 B</div><div class="fact-k">staging for both ping-pong banks</div><div class="fact-c">2 banks × 16 rows × 17,920 B, 256-byte aligned: 1/8,192 of the table. <a class="link ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/include/silitok_contract.h" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">0 B</div><div class="fact-k">accelerator memory for the table, by design</div><div class="fact-c">A property of the layout as stated in the README. The repo has no GPU code and no VRAM measurement; staged batch rows still land on the device. <a class="link ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">2.5 vs 2.0</div><div class="fact-k">nats: token-weighted mean vs mean of means</div><div class="fact-c">Synthetic worked example: 2 tokens at 1.0 nat and 6 tokens at 3.0 nats. Shows the aggregation error; not a model result. <a class="link ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">11.10 → 4.65</div><div class="fact-k">nats on WikiText-2, without BOS and with it, as reported</div><div class="fact-c">README statement for the Gemma 4 tokenizer. Checkpoint, quantization and hardware are not stated, and no script or log in the repo reproduces it. <a class="link ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">4.375 GiB</div><div class="fact-k">per-layer embedding table, kept in host RAM by design</div><div class="fact-c">262,144 × 35 × 256 BF16 = 4,697,620,480 B. Layout arithmetic checked as an integer identity in the Python, C and C++ tests; never allocated there. <a class="link ext" href="https://github.com/Moissanite-Labs/tok/blob/main/silitok/cpu_ple.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">573,440 B</div><div class="fact-k">staging for both ping-pong banks</div><div class="fact-c">2 banks × 16 rows × 17,920 B, 256-byte aligned: 1/8,192 of the table. <a class="link ext" href="https://github.com/Moissanite-Labs/tok/blob/main/include/silitok_contract.h" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0 B</div><div class="fact-k">accelerator memory for the table, by design</div><div class="fact-c">A property of the layout as stated in the README. The repo has no GPU code and no VRAM measurement; staged batch rows still land on the device. <a class="link ext" href="https://github.com/Moissanite-Labs/tok/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">2.5 vs 2.0</div><div class="fact-k">nats: token-weighted mean vs mean of means</div><div class="fact-c">Synthetic worked example: 2 tokens at 1.0 nat and 6 tokens at 3.0 nats. Shows the aggregation error; not a model result. <a class="link ext" href="https://github.com/Moissanite-Labs/tok/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">11.10 → 4.65</div><div class="fact-k">nats on WikiText-2, without BOS and with it, as reported</div><div class="fact-c">README statement for the Gemma 4 tokenizer. Checkpoint, quantization and hardware are not stated, and no script or log in the repo reproduces it. <a class="link ext" href="https://github.com/Moissanite-Labs/tok/blob/main/README.md" rel="noopener">source</a></div></div>
     </div>
 
     <div class="status reveal">
@@ -248,9 +248,9 @@ acc.verify_no_mixing(2.0)  <span class="c"># [NLL_AGGREGATION_MIXING]</span></pr
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitok" rel="noopener">Repository</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/include/silitok_contract.h" rel="noopener">C11/C++20 header</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitok/blob/main/tests/test_silitok_cpu.py" rel="noopener">Test suite</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/tok" rel="noopener">Repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/tok/blob/main/include/silitok_contract.h" rel="noopener">C11/C++20 header</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/tok/blob/main/tests/test_silitok_cpu.py" rel="noopener">Test suite</a>
     </div>
   </div>
 </section>
@@ -262,9 +262,9 @@ acc.verify_no_mixing(2.0)  <span class="c"># [NLL_AGGREGATION_MIXING]</span></pr
         <div class="eyebrow">Layer 2 · Lattice quantization</div>
         <h2>Weights rounded onto a lattice that checks itself.</h2>
         <p class="layer-lede">At batch 1, generating one token streams every weight of the model through memory once, so bytes per weight set the speed ceiling: 4.5 bits instead of 16 lifts it by <span class="tex-i">16/4.5 = 3.56\times</span> on paper. Ordinary 4-bit schemes get there by rounding one weight at a time and clamping each small block to a per-weight range. That spends bits badly twice: the rounding cell is a cube and so is the clipping region, and the repository measures a gain from making each of them rounder.</p>
-        <p class="layer-lede"><code>siliquant</code> rounds sixteen weights at once to a point of A<sub>16</sub>, the lattice of integer vectors whose odd/even pattern is a codeword of the extended Hamming [16,11,4] code, and cuts the codebook with one Euclidean ball per group of weights, counted exactly. Because the grid is built from an error-detecting code, the stored weights carry their own parity checks.</p>
+        <p class="layer-lede"><code>quant</code> rounds sixteen weights at once to a point of A<sub>16</sub>, the lattice of integer vectors whose odd/even pattern is a codeword of the extended Hamming [16,11,4] code, and cuts the codebook with one Euclidean ball per group of weights, counted exactly. Because the grid is built from an error-detecting code, the stored weights carry their own parity checks.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="siliquant" href="https://github.com/Moissanite-Labs/siliquant" rel="noopener">siliquant <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="siliquant" href="https://github.com/Moissanite-Labs/quant" rel="noopener">quant <span class="meta"></span></a>
         </div>
       </div>
     </header>
@@ -350,11 +350,11 @@ k at 2-4 bits + 11/16 low bits
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">0.018974</div><div class="fact-k">mean KL of A<sub>16</sub> at 4.5 bits, against 0.031690 for Q4_K_M at about 4.8</div><div class="fact-c">Qwen2.5-1.5B-Instruct · no calibration data · KL to the 16-bit model, WikiText-2 test, 10,200 positions · 16-bit activations on both sides · research arm with counted bits, not a released model · <a class="link ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">18 bytes</div><div class="fact-k">per 32 weights in the packed file: 4.5 bits per weight</div><div class="fact-c">136-bit point number + 8-bit scale code · read back bit for bit · weight error 0.827 to 0.828 dB below the integer file of identical size, six files on three models · mean KL 0.021171 on Qwen2.5-1.5B-Instruct, above the counted 128-weight arm’s 0.018974 · <a class="link ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/experiments/packed-hamming-2026-11-24/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">400.58 tok/s</div><div class="fact-k">full-model engine, 5.6× eager PyTorch BF16</div><div class="fact-c">Qwen2.5-0.5B · batch 1 · one RTX 3080 Laptop GPU · baseline 71.58 tok/s on the same GPU · not compared with llama.cpp · the engine’s model is an uncalibrated speed demonstration · <a class="link ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">+3.2%</div><div class="fact-k">latency with the parity check live on every block</div><div class="fact-c">same end-to-end run: 388.25 tok/s checked · 0 syndrome errors, so no real flip was caught · <a class="link ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">3.56×</div><div class="fact-k">smaller linear layers than BF16</div><div class="fact-c">201,277,440 against 715,653,120 bytes, exactly 32/9, for Qwen2.5-0.5B’s 357,826,560 linear weights · the BF16 embedding and output table is not packed · <a class="link ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0.018974</div><div class="fact-k">mean KL of A<sub>16</sub> at 4.5 bits, against 0.031690 for Q4_K_M at about 4.8</div><div class="fact-c">Qwen2.5-1.5B-Instruct · no calibration data · KL to the 16-bit model, WikiText-2 test, 10,200 positions · 16-bit activations on both sides · research arm with counted bits, not a released model · <a class="link ext" href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">18 bytes</div><div class="fact-k">per 32 weights in the packed file: 4.5 bits per weight</div><div class="fact-c">136-bit point number + 8-bit scale code · read back bit for bit · weight error 0.827 to 0.828 dB below the integer file of identical size, six files on three models · mean KL 0.021171 on Qwen2.5-1.5B-Instruct, above the counted 128-weight arm’s 0.018974 · <a class="link ext" href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/packed-hamming-2026-11-24/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">400.58 tok/s</div><div class="fact-k">full-model engine, 5.6× eager PyTorch BF16</div><div class="fact-c">Qwen2.5-0.5B · batch 1 · one RTX 3080 Laptop GPU · baseline 71.58 tok/s on the same GPU · not compared with llama.cpp · the engine’s model is an uncalibrated speed demonstration · <a class="link ext" href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">+3.2%</div><div class="fact-k">latency with the parity check live on every block</div><div class="fact-c">same end-to-end run: 388.25 tok/s checked · 0 syndrome errors, so no real flip was caught · <a class="link ext" href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">3.56×</div><div class="fact-k">smaller linear layers than BF16</div><div class="fact-c">201,277,440 against 715,653,120 bytes, exactly 32/9, for Qwen2.5-0.5B’s 357,826,560 linear weights · the BF16 embedding and output table is not packed · <a class="link ext" href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" rel="noopener">source</a></div></div>
     </div>
 
     <div class="status reveal">
@@ -369,10 +369,10 @@ k at 2-4 bits + 11/16 low bits
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/siliquant" rel="noopener">Repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/quant" rel="noopener">Repository</a>
       <a class="btn btn-sm ext" href="https://moissanite-labs.github.io/siliquant/" rel="noopener">Layer site</a>
       <a class="btn btn-sm ext" href="https://huggingface.co/collections/ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768" rel="noopener">Hugging Face collection</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/siliquant/blob/main/bounds/bounds.out" rel="noopener">Table of proved limits</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/quant/blob/main/bounds/bounds.out" rel="noopener">Table of proved limits</a>
     </div>
   </div>
 </section>
@@ -384,9 +384,9 @@ k at 2-4 bits + 11/16 low bits
         <div class="eyebrow">Layer 3 · Kernels &amp; verified codegen</div>
         <h2>Never waste a byte moved or a register held.</h2>
         <p class="layer-lede">Generating one token for one user means reading every weight of the model once. The multiplications are cheap; the trip from memory is not. So at batch 1 a language model runs about as fast as its memory bus allows, and a kernel can lose in two quiet ways. It can move more bytes than it must: expand 4.5-bit codes back to 16-bit floats and the traffic more than triples. Or it can hold more live values than it has registers, and the compiler parks the extras in per-thread memory. That is a <em>spill</em>: extra loads and stores inside the hottest loop, with no warning.</p>
-        <p class="layer-lede">Layer 3 is the instruction stream. <code>silikernels</code> is a collection of hand-written kernels for NVIDIA Ampere GPUs (CUDA with inline PTX, the GPU’s assembly language, for the <code>sm_86</code> target) and Intel AVX-512 CPUs. They multiply directly on the packed 4-bit lattice codes of Layer 2, test the error-correcting code as the words go past, and ship with the assembler’s own report that nothing spilled. <code>holoemit</code> takes the next step, from a report to a proof: a small compiler, written in Lean 4, whose register allocation carries a machine-checked zero-spill certificate.</p>
+        <p class="layer-lede">Layer 3 is the instruction stream. <code>kernels</code> is a collection of hand-written kernels for NVIDIA Ampere GPUs (CUDA with inline PTX, the GPU’s assembly language, for the <code>sm_86</code> target) and Intel AVX-512 CPUs. They multiply directly on the packed 4-bit lattice codes of Layer 2, test the error-correcting code as the words go past, and ship with the assembler’s own report that nothing spilled. <code>holoemit</code> takes the next step, from a report to a proof: a small compiler, written in Lean 4, whose register allocation carries a machine-checked zero-spill certificate.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="silikernels" href="https://github.com/Moissanite-Labs/silikernels" rel="noopener">silikernels <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="silikernels" href="https://github.com/Moissanite-Labs/kernels" rel="noopener">kernels <span class="meta"></span></a>
           <a class="repo-chip" data-repo="holoemit" href="https://github.com/Moissanite-Labs/holoemit" rel="noopener">holoemit <span class="meta"></span></a>
         </div>
       </div>
@@ -394,7 +394,7 @@ k at 2-4 bits + 11/16 low bits
 
     <div class="split reveal">
       <div>
-        <div class="sub-head"><div class="eyebrow">3A · silikernels · the hot loop</div><h3>From a 128-bit load to a dot product, in registers</h3></div>
+        <div class="sub-head"><div class="eyebrow">3A · kernels · the hot loop</div><h3>From a 128-bit load to a dot product, in registers</h3></div>
         <ol class="moves">
           <li class="move"><span class="tag">Decode</span><h4>Weights stay packed until the multiplier</h4><p>One 128-bit load brings in 32 signed 4-bit weights; with one 16-bit scale per 32 weights that is 18 bytes, 4.5 bits per weight. A three-input logic instruction (LOP3) masks the nibbles and adds a bias of 8, a byte permute (PRMT) puts them in order, and <code>dp4a</code>, a four-way 8-bit dot product, consumes them against the activations. Starting the accumulator at <span class="tex-i">-8\sum x</span> cancels the bias exactly. No dequantised weight is written anywhere.</p></li>
           <li class="move"><span class="tag">dp4a22</span><h4>22-bit activations through 8-bit hardware</h4><p>Eight-bit activations are coarse. Each group of 32 is scaled so its largest magnitude maps to <span class="tex-i">126 \cdot 2^{14} = 2{,}064{,}384</span>, rounded once, and split into three signed bytes in radix 128. Three <code>dp4a</code> accumulators run against the same weight bytes and recombine with two shifts. The integer arithmetic is exact, so the activations lose only that one rounding before the group total is scaled back to floating point.</p></li>
@@ -435,7 +435,7 @@ acc   = dp4a(u4567, x4567, acc)
         </figure>
       </div>
       <div>
-        <div class="sub-head"><div class="eyebrow">3A · silikernels · exact contracts</div><h3>Know when a shortcut is exact, and check the answer anyway</h3></div>
+        <div class="sub-head"><div class="eyebrow">3A · kernels · exact contracts</div><h3>Know when a shortcut is exact, and check the answer anyway</h3></div>
         <ol class="moves">
           <li class="move"><span class="tag">Freivalds</span><h4>Verify a product without recomputing it</h4><p>A CPU study, not part of the inference engines. For a batched product <span class="tex-i">Y = WX</span>, draw a random vector <span class="tex-i">r</span> in the 61-bit Mersenne prime field and compare <span class="tex-i">r^{\top}Y</span> with <span class="tex-i">(r^{\top}W)X</span>. Two independent rounds cost <span class="tex-i">2(MB + MK + KB)</span> multiply-adds against <span class="tex-i">MKB</span> for the product itself, so the check is cheap only when the batch <span class="tex-i">B</span> is large or <span class="tex-i">r^{\top}W</span> is precomputed.</p></li>
           <li class="move"><span class="tag">Spare rows</span><h4>Two checksums name the row and repair it</h4><p>In the same study each weight matrix carries two precomputed rows: the plain column sums and the column sums weighted by row number, counting from 1. When one output row is wrong, the ratio of the two discrepancies is the row number and the plain discrepancy is the correction. A fault spanning more than one row is caught by the Freivalds check and flagged, not healed.</p></li>
@@ -452,11 +452,11 @@ acc   = dp4a(u4567, x4567, acc)
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">646.51 Gw/s</div><div class="fact-k">fused 4.5-bit matrix–vector throughput, in billions of weights per second</div><div class="fact-c">102.03% of the same GPU’s measured STREAM Triad (356.68 GB/s; a measured baseline, not the bus peak) · one RTX 3080 Laptop GPU · isolated kernel on a synthetic 8192 × 14336 matrix, not a model · <a class="link ext" href="https://github.com/Moissanite-Labs/silikernels/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">0.4% · 4.3%</div><div class="fact-k">cost of keeping the syndrome check switched on</div><div class="fact-c">0.4%: 643.29 vs 645.76 Gw/s, same protocol, synthetic benchmark · 4.3%: full Qwen2.5-0.5B backbone run · same laptop GPU · <a class="link ext" href="https://github.com/Moissanite-Labs/silikernels/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">146.892 Gw/s</div><div class="fact-k">multicore AVX-512 VNNI with the 64-byte layout</div><div class="fact-c">Intel i9-11900H, 8 cores, 2048 × 11008 matrix · 6.98× per weight over a deliberately false-shared layout (accumulators 8 bytes apart, different repetition count), not over another library · <a class="link ext" href="https://github.com/Moissanite-Labs/silikernels/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">3.2775%</div><div class="fact-k">Freivalds verification, as a share of the product’s multiply-adds</div><div class="fact-c">1536 × 8960 at batch 64: 28,868,608 vs 880,803,840 · 1.715% at batch 128 · an operation count, not a timing · <a class="link ext" href="https://github.com/Moissanite-Labs/silikernels/blob/main/exact16_freivalds_secded/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">153</div><div class="fact-k">kernel entries in the fail-closed zero-spill gate</div><div class="fact-c">each must report 0 B stack frame and 0 B spill · needs a local <code>nvcc</code> for <code>sm_86</code>; not run in hosted CI · <a class="link ext" href="https://github.com/Moissanite-Labs/silikernels/blob/main/Makefile" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">646.51 Gw/s</div><div class="fact-k">fused 4.5-bit matrix–vector throughput, in billions of weights per second</div><div class="fact-c">102.03% of the same GPU’s measured STREAM Triad (356.68 GB/s; a measured baseline, not the bus peak) · one RTX 3080 Laptop GPU · isolated kernel on a synthetic 8192 × 14336 matrix, not a model · <a class="link ext" href="https://github.com/Moissanite-Labs/kernels/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0.4% · 4.3%</div><div class="fact-k">cost of keeping the syndrome check switched on</div><div class="fact-c">0.4%: 643.29 vs 645.76 Gw/s, same protocol, synthetic benchmark · 4.3%: full Qwen2.5-0.5B backbone run · same laptop GPU · <a class="link ext" href="https://github.com/Moissanite-Labs/kernels/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">146.892 Gw/s</div><div class="fact-k">multicore AVX-512 VNNI with the 64-byte layout</div><div class="fact-c">Intel i9-11900H, 8 cores, 2048 × 11008 matrix · 6.98× per weight over a deliberately false-shared layout (accumulators 8 bytes apart, different repetition count), not over another library · <a class="link ext" href="https://github.com/Moissanite-Labs/kernels/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">3.2775%</div><div class="fact-k">Freivalds verification, as a share of the product’s multiply-adds</div><div class="fact-c">1536 × 8960 at batch 64: 28,868,608 vs 880,803,840 · 1.715% at batch 128 · an operation count, not a timing · <a class="link ext" href="https://github.com/Moissanite-Labs/kernels/blob/main/exact16_freivalds_secded/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">153</div><div class="fact-k">kernel entries in the fail-closed zero-spill gate</div><div class="fact-c">each must report 0 B stack frame and 0 B spill · needs a local <code>nvcc</code> for <code>sm_86</code>; not run in hosted CI · <a class="link ext" href="https://github.com/Moissanite-Labs/kernels/blob/main/Makefile" rel="noopener">source</a></div></div>
     </div>
 
     <div class="split reveal">
@@ -508,13 +508,13 @@ acc   = dp4a(u4567, x4567, acc)
         <li>Hosted CI has no GPU, no CUDA toolkit and no AVX-512. It re-verifies committed receipts and source hashes and runs CPU checks; the zero-spill gate must be run locally. The <code>dp4a22</code> kernels and the rest of the newer module set are verified by offline compilation, machine-code inspection and CPU tests only: that verification never executes them on a GPU, and no GPU timing is claimed. Their 48-register cap does not extend to the other zero-spill kernels, which use up to 128. One committed engine disassembly receipt pins a source hash from before a later fix; the repository keeps it unchanged and says so.</li>
         <li>The inline check covers only the least-significant bit of each 4-bit weight, one quarter of the payload bits, and two flips in a block are detected, not corrected. Freivalds verification and the spare rows are a study with a C probe and a Python verifier, not wired into the inference engines. At batch 1 a fresh random check costs as much as the product unless <span class="tex-i">r^{\top}W</span> is precomputed; the spare rows heal single-row faults only, and the fault-injection evidence is sampled (1,200 injections per shape).</li>
         <li><code>holoemit</code>’s proofs are relative to the repository’s own symbolic models of PTX and AVX-512, not to vendor hardware or toolchains, and they exclude the functions that print the PTX and C text. Its allocator is fail-closed, not proven to succeed or to be optimal.</li>
-        <li><code>holoemit</code> covers three small straight-line bit kernels, not the matrix kernels above, and reports no throughput number. Its emitted PTX is assembled and disassembled but never executed on a GPU by its tests. The Lean files inside <code>silikernels</code> prove integer facts and an abstract cache-line cost model, not hardware behaviour.</li>
+        <li><code>holoemit</code> covers three small straight-line bit kernels, not the matrix kernels above, and reports no throughput number. Its emitted PTX is assembled and disassembled but never executed on a GPU by its tests. The Lean files inside <code>kernels</code> prove integer facts and an abstract cache-line cost model, not hardware behaviour.</li>
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silikernels" rel="noopener">silikernels repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/kernels" rel="noopener">kernels repository</a>
       <a class="btn btn-sm ext" href="https://moissanite-labs.github.io/silikernels/" rel="noopener">silikernels layer site</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silikernels/tree/main/receipts" rel="noopener">Compiler and benchmark receipts</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/kernels/tree/main/receipts" rel="noopener">Compiler and benchmark receipts</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/holoemit" rel="noopener">holoemit repository</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/holoemit/blob/main/lean/HoloEmit/RegAlloc.lean" rel="noopener">RegAlloc.lean</a>
     </div>
@@ -528,9 +528,9 @@ acc   = dp4a(u4567, x4567, acc)
         <div class="eyebrow">Layer 4 · Loop dynamics &amp; the 3-sphere</div>
         <h2>Deeper without more cache. Rotations in one register quad.</h2>
         <p class="layer-lede">Depth is the expensive way to let a model think longer. Every added layer brings its own weights and, in an ordinary transformer, its own key/value cache entry for every token of context. Geometry is expensive in a different way: layers built from rotations and unit-norm projections crawl when they are written as chains of small framework operations. HoloSphere measured its own mechanisms running 2.57× and 3.913× slower than their baselines in eager PyTorch, and attributes the time to memory round-trips, not arithmetic.</p>
-        <p class="layer-lede">This layer works on what happens between the weights and the answer. <code>sililoop</code> buys depth by re-running a block of upper layers that own no key/value projections, and supplies the guards that decide whether such a loop is settling or must be refused. <code>holosphere</code> is a small research transformer that makes the algebraic unit and the hardware unit the same object: a unit quaternion is a rotation, a point on the 3-sphere <span class="tex-i">S^3</span>, and exactly one 128-bit <code>float4</code> register quad.</p>
+        <p class="layer-lede">This layer works on what happens between the weights and the answer. <code>loop</code> buys depth by re-running a block of upper layers that own no key/value projections, and supplies the guards that decide whether such a loop is settling or must be refused. <code>holosphere</code> is a small research transformer that makes the algebraic unit and the hardware unit the same object: a unit quaternion is a rotation, a point on the 3-sphere <span class="tex-i">S^3</span>, and exactly one 128-bit <code>float4</code> register quad.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="sililoop" href="https://github.com/Moissanite-Labs/sililoop" rel="noopener">sililoop <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="sililoop" href="https://github.com/Moissanite-Labs/loop" rel="noopener">loop <span class="meta"></span></a>
           <a class="repo-chip" data-repo="holosphere" href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere <span class="meta"></span></a>
         </div>
       </div>
@@ -538,7 +538,7 @@ acc   = dp4a(u4567, x4567, acc)
 
     <div class="split reveal">
       <div>
-        <div class="sub-head"><div class="eyebrow">4A · sililoop</div><h3>Depth without new cache, if the loop holds still</h3><p>A reference library in standard-library Python with matching C11 and C++20 headers. It treats the hidden state after each pass, <span class="tex-i">h_1, h_2, \dots</span>, as an orbit and asks one question of it: are the steps shrinking?</p></div>
+        <div class="sub-head"><div class="eyebrow">4A · loop</div><h3>Depth without new cache, if the loop holds still</h3><p>A reference library in standard-library Python with matching C11 and C++20 headers. It treats the hidden state after each pass, <span class="tex-i">h_1, h_2, \dots</span>, as an orbit and asks one question of it: are the steps shrinking?</p></div>
         <ol class="moves">
           <li class="move"><span class="tag">Loop</span><h4>Nine layers run again, zero bytes of new cache</h4><p>In the 35-layer Gemma-4 layout the repo encodes, layers 15–34 have no key or value projections; they read the cache written by layers 13 and 14. Re-running layers 25–33 for <span class="tex-i">K</span> passes gives <span class="tex-i">35 + 9(K-1)</span> effective layers (44 at two passes, 53 at three) and writes nothing new. A validator refuses any loop layer that owns K/V projections or whose cache source sits at or beyond the loop start. Later passes receive the previous pass through rank-16 <span class="tex-i">\tanh</span> gates whose output weights start at zero, so an untrained loop reproduces the single-pass output exactly.</p></li>
           <li class="move"><span class="tag">Extrapolate</span><h4>Push along the change, leave the spikes alone</h4><p>Two hidden states that already exist are combined per channel: <span class="tex-i">h' = h_R + \omega\,(h_R - h_b)</span>. Any channel whose magnitude exceeds 8 times the state’s RMS (the default threshold) is passed through untouched, so rare, very large channels keep their exact value. In the test, a 2,304-wide state with one channel set to 120 keeps that channel at 120 while every other channel moves from 2.0 to 2.3.</p></li>
@@ -549,9 +549,9 @@ acc   = dp4a(u4567, x4567, acc)
       </div>
       <div>
         <figure class="instrument">
-          <div class="instrument-bar"><span class="lamp"></span><span class="title">Loop orbit</span><span>sililoop guards · toy map</span><span class="kind exact">exact</span></div>
+          <div class="instrument-bar"><span class="lamp"></span><span class="title">Loop orbit</span><span>loop guards · toy map</span><span class="kind exact">exact</span></div>
           <div class="viz" data-viz="looporbit"></div>
-          <figcaption class="instrument-note">A seeded toy map <span class="tex-i">h \mapsto Ah + b</span> on 128 channels stands in for the looped block, and you set its spectral radius from contracting to expanding. The halting rule, the damped step and the outlier-guarded blend are ported from sililoop in float32 with its fixed summation tree. The halt uses the outlier-cleaned step and refuses a step ratio of 0.618034 or more, a relative step of 1.5 or more, or a cosine under 0.75; the damper runs with sililoop's self-test constants 0.35 / 0.58 / 0.55 / 0.56. <b>The map is a toy, not a transformer</b>, and the single halting threshold τ is a demo choice. With the damper on, an expanding map still produces steps capped at 0.56 of the previous one: that limits how far the state moves, not whether the map converges.</figcaption>
+          <figcaption class="instrument-note">A seeded toy map <span class="tex-i">h \mapsto Ah + b</span> on 128 channels stands in for the looped block, and you set its spectral radius from contracting to expanding. The halting rule, the damped step and the outlier-guarded blend are ported from loop in float32 with its fixed summation tree. The halt uses the outlier-cleaned step and refuses a step ratio of 0.618034 or more, a relative step of 1.5 or more, or a cosine under 0.75; the damper runs with loop's self-test constants 0.35 / 0.58 / 0.55 / 0.56. <b>The map is a toy, not a transformer</b>, and the single halting threshold τ is a demo choice. With the damper on, an expanding map still produces steps capped at 0.56 of the previous one: that limits how far the state moves, not whether the map converges.</figcaption>
         </figure>
         <ol class="moves" style="margin-top:16px">
           <li class="move"><span class="tag">Residency</span><h4>Which experts stay on the GPU</h4><p>For mixture-of-experts models with 128 experts per layer, a hysteresis policy, shipped as a reference simulator, decides who holds a VRAM slot. Each routed hit adds to an expert’s score (three times as much inside loop layers) and to its neighbourhood of 8, formed by reversing the 7-bit expert index; scores halve every 128 steps. A cold expert’s first lone miss only sets a ghost bit and is left to the CPU. Promotion needs a second hit and evicts idle residents first; otherwise it needs five hits and 3.2× the score of the weakest resident that has held its slot for 24 steps. An audit checks that slots and experts stay in bijection and that VRAM spans never overlap. On the repo’s synthetic trace this swaps at least 90% less often than a one-hit LRU.</p></li>
@@ -614,7 +614,7 @@ acc   = dp4a(u4567, x4567, acc)
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">0 B</div><div class="fact-k">extra KV cache for 1 to 5 loop passes</div><div class="fact-c">sililoop reference spec for the 35-layer Gemma-4 layout, loop over layers 25–33 · gate controller 2,695,680 parameters (5.14 MiB in BF16) · a topology check, not a benchmark · <a class="link ext" href="https://github.com/Moissanite-Labs/sililoop/blob/main/sililoop/loop_core.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0 B</div><div class="fact-k">extra KV cache for 1 to 5 loop passes</div><div class="fact-c">loop reference spec for the 35-layer Gemma-4 layout, loop over layers 25–33 · gate controller 2,695,680 parameters (5.14 MiB in BF16) · a topology check, not a benchmark · <a class="link ext" href="https://github.com/Moissanite-Labs/loop/blob/main/sililoop/loop_core.py" rel="noopener">source</a></div></div>
       <div class="fact"><div class="fact-v">−11.5%</div><div class="fact-k">validation bits per byte, Hopf residual vs flat residual</div><div class="fact-c">small byte-level language models at exact parameter parity (10,818,432) · two seeds per arm · the unfused version ran 2.57× slower · <a class="link ext" href="https://github.com/Moissanite-Labs/holosphere/blob/main/research/SCORECARD_S106_S114.md" rel="noopener">source</a></div></div>
       <div class="fact"><div class="fact-v">−7.37%</div><div class="fact-k">bits per byte at 4× the training context, rotation scan vs a RoPE baseline</div><div class="fact-c">trained at 512 tokens, evaluated at 2,048 · 3 seeds · baseline is RoPE on the same normalised (nGPT-style) backbone · the same arm was 1.22% worse at 512 · graded PARTIAL by the repo · <a class="link ext" href="https://github.com/Moissanite-Labs/holosphere/blob/main/research/SCORECARD_S106_S114.md" rel="noopener">source</a></div></div>
       <div class="fact"><div class="fact-v">0.6313×</div><div class="fact-k">step time of the RoPE baseline, fused kernels</div><div class="fact-c">71.57 ms for a full 12-layer step · 12 layers, width 320, 8 heads, batch 8, 512 tokens, BF16 · one RTX 3080 laptop GPU, author-reported · the same scan in eager PyTorch was 3.913× slower · 27 of 27 kernels with 0 B of spills (local build, no committed compiler receipt) · <a class="link ext" href="https://github.com/Moissanite-Labs/holosphere/blob/main/research/SCORECARD_S106_S114.md" rel="noopener">source</a></div></div>
@@ -624,8 +624,8 @@ acc   = dp4a(u4567, x4567, acc)
     <div class="status reveal">
       <div class="status-k">Honest status</div>
       <ul>
-        <li><strong>Looping is a mixed result on the flagships.</strong> On SiliGemma’s Gemma-4 E2B engine, running layers 25–33 twice with a calibrated blend lowered GSM8K test loss from 2.1174 to 2.0493 nats (128 held-out items), was slightly worse within noise on WikiText-2 and Countdown, and three passes were worse than one on all three sets. Silqing’s published benchmarks ran a fixed three passes; adaptive halting is implemented but is not what those numbers measure. In HoloSphere’s own study, adaptive loop pacing gave no gain over a uniform two passes.</li>
-        <li><strong>sililoop’s guards are reference implementations.</strong> They are validated on synthetic states in CPU tests. The 0.618 limit is an empirical check on observed step lengths, not a proof that a model’s loop contracts, and the repository ships no model and no benchmark.</li>
+        <li><strong>Looping is a mixed result on the flagships.</strong> On Gemma’s Gemma-4 E2B engine, running layers 25–33 twice with a calibrated blend lowered GSM8K test loss from 2.1174 to 2.0493 nats (128 held-out items), was slightly worse within noise on WikiText-2 and Countdown, and three passes were worse than one on all three sets. Qing’s published benchmarks ran a fixed three passes; adaptive halting is implemented but is not what those numbers measure. In HoloSphere’s own study, adaptive loop pacing gave no gain over a uniform two passes.</li>
+        <li><strong>loop’s guards are reference implementations.</strong> They are validated on synthetic states in CPU tests. The 0.618 limit is an empirical check on observed step lengths, not a proof that a model’s loop contracts, and the repository ships no model and no benchmark.</li>
         <li><strong>Covariant transport was falsified on its own test.</strong> Fully covariant Q/K/V attention reached 35.30% out-of-distribution accuracy on non-commutative group tracking (<span class="tex-i">S_3</span>) against a 50% gate, and stayed near chance on <span class="tex-i">A_5</span> (2.58% against 2.42% for the RoPE baseline). The repo attributes this to softmax averaging pulling outputs off the group.</li>
         <li><strong>The flagship does not pass its own gates.</strong> The verdict is <code>overall_pass=false</code>: 4 of 5 gate groups pass. Batch-1 throughput was 2,634 tokens/s against a 3,500 target, and peak training memory was 4.080 GiB against 3.50.</li>
         <li><strong>The Hopf clock is not special.</strong> A random-rotation clock matched it in the looped-core study, so the gain comes from breaking the symmetry between passes; the Hopf rotation wins only on cost. The repo grades the result PARTIAL.</li>
@@ -633,11 +633,11 @@ acc   = dp4a(u4567, x4567, acc)
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/sililoop" rel="noopener">sililoop repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/loop" rel="noopener">loop repository</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere repository</a>
       <a class="btn btn-sm ext" href="https://moissanite-labs.github.io/holosphere/" rel="noopener">HoloSphere explorer</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/holosphere/tree/main/lean" rel="noopener">Lean proofs</a>
-      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/SiliSphere-2.0" rel="noopener">Hugging Face</a>
+      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Holosphere-v6-Quaternion-Cayley-SECDED-mlabs" rel="noopener">Hugging Face</a>
     </div>
   </div>
 </section>
@@ -649,9 +649,9 @@ acc   = dp4a(u4567, x4567, acc)
         <div class="eyebrow">Layer 5 · Adaptation without backprop</div>
         <h2>Adapt a quantized model with forward passes only.</h2>
         <p class="layer-lede">Backpropagation asks for two things this stack has given up. It needs every layer’s activations held in memory for a backward sweep, and it needs weights that can move by an arbitrarily small real amount. Below this layer the weights are integer points on a lattice, some models loop over a block of layers, and the kernels are inference kernels: they compute a forward pass. The standard way to adjust a model no longer fits the machine it runs on.</p>
-        <p class="layer-lede">Evolution strategies (ES) need only that forward pass. Nudge the parameters in mirrored pairs, score each copy, and the score differences point uphill. <code>silitrain</code> is the reference library for doing this carefully: structured probe directions, a seeded commit-or-rollback loop, updates that stay on the lattice, a cache that stops frozen early layers being recomputed for every probe, and evaluation checks that raise instead of guessing. It is standard-library Python that specifies and tests the algorithms; it does not run models.</p>
+        <p class="layer-lede">Evolution strategies (ES) need only that forward pass. Nudge the parameters in mirrored pairs, score each copy, and the score differences point uphill. <code>train</code> is the reference library for doing this carefully: structured probe directions, a seeded commit-or-rollback loop, updates that stay on the lattice, a cache that stops frozen early layers being recomputed for every probe, and evaluation checks that raise instead of guessing. It is standard-library Python that specifies and tests the algorithms; it does not run models.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="silitrain" href="https://github.com/Moissanite-Labs/silitrain" rel="noopener">silitrain <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="silitrain" href="https://github.com/Moissanite-Labs/train" rel="noopener">train <span class="meta"></span></a>
         </div>
       </div>
     </header>
@@ -682,8 +682,8 @@ acc   = dp4a(u4567, x4567, acc)
           <div class="viz" data-viz="hoist"><p class="viz-status">Loading prefix hoist…</p></div>
           <figcaption class="instrument-note">Top grid: the naive step, all 2n members walking all L layers. Bottom grid: one pass through the frozen prefix, a cached state, then suffix-only rollouts, so P + 2n(L−P) layer evaluations replace 2nL. Counts, ratio and the bound L/(L−P) are exact arithmetic, and the parity readout comes from running the repo's synthetic residual layer y = x + 0.25 (W+δ) x both ways in your browser. Timing is illustrated (every layer is one equal tick), and the stored reference speed-ups are constants copied from the repo, not measurements.</figcaption>
         </figure>
-        <pre class="codeblock" style="margin-top:16px" aria-label="silitrain verification commands"><span class="c"># Python 3.11+, standard library only, CPU</span>
-<span class="p">$ </span>git clone https://github.com/Moissanite-Labs/silitrain.git &amp;&amp; cd silitrain
+        <pre class="codeblock" style="margin-top:16px" aria-label="train verification commands"><span class="c"># Python 3.11+, standard library only, CPU</span>
+<span class="p">$ </span>git clone https://github.com/Moissanite-Labs/train.git &amp;&amp; cd silitrain
 <span class="p">$ </span>python3 -m pip install --no-build-isolation --no-deps -e .
 
 <span class="p">$ </span>silitrain selftest --json   <span class="c"># hoist parity, ES run, lattice step</span>
@@ -707,11 +707,11 @@ acc   = dp4a(u4567, x4567, acc)
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">0.0</div><div class="fact-k">largest difference, full forward vs hoisted</div><div class="fact-c">synthetic linear residual stack, pure Python on CPU (default check: 12 layers, 4 hoisted, 6 members) · not a real model or GPU kernel · <a class="link ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/silitrain/es_core.py" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">1.564×</div><div class="fact-k">stored reference speed-up, Qwen2.5-1.5B</div><div class="fact-c">10 of 28 layers frozen · a constant in the preset with no benchmark receipt; also 1.345× (Inkling-2-Mini, 6 of 24) and 1.266× (Gemma-4-E2B, 10 of 35) · <a class="link ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">87,040</div><div class="fact-k">native valve parameters, Qwen2.5-1.5B</div><div class="fact-c">layers 10..26: two RMSNorm gains of 1,536 plus q, k, v biases of 1,536, 256, 256 per layer · an accounting spec, not a training result · <a class="link ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/silitrain/valves.py" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">2,048</div><div class="fact-k">codewords tried per lattice update</div><div class="fact-c">exhaustive nearest-point search over the extended Hamming [16,11,4] code · exact, and a reference decoder rather than a fast kernel · <a class="link ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/silitrain/es_core.py" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">3 modes</div><div class="fact-k">byte-identical test and selftest output</div><div class="fact-c">three isolated interpreter runs (plain, <code>-O</code>, warnings as errors) compared with <code>cmp</code> · 7 CPU unit tests · zero runtime dependencies · <a class="link ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/Makefile" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0.0</div><div class="fact-k">largest difference, full forward vs hoisted</div><div class="fact-c">synthetic linear residual stack, pure Python on CPU (default check: 12 layers, 4 hoisted, 6 members) · not a real model or GPU kernel · <a class="link ext" href="https://github.com/Moissanite-Labs/train/blob/main/silitrain/es_core.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">1.564×</div><div class="fact-k">stored reference speed-up, Qwen2.5-1.5B</div><div class="fact-c">10 of 28 layers frozen · a constant in the preset with no benchmark receipt; also 1.345× (Inkling-2-Mini, 6 of 24) and 1.266× (Gemma-4-E2B, 10 of 35) · <a class="link ext" href="https://github.com/Moissanite-Labs/train/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">87,040</div><div class="fact-k">native valve parameters, Qwen2.5-1.5B</div><div class="fact-c">layers 10..26: two RMSNorm gains of 1,536 plus q, k, v biases of 1,536, 256, 256 per layer · an accounting spec, not a training result · <a class="link ext" href="https://github.com/Moissanite-Labs/train/blob/main/silitrain/valves.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">2,048</div><div class="fact-k">codewords tried per lattice update</div><div class="fact-c">exhaustive nearest-point search over the extended Hamming [16,11,4] code · exact, and a reference decoder rather than a fast kernel · <a class="link ext" href="https://github.com/Moissanite-Labs/train/blob/main/silitrain/es_core.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">3 modes</div><div class="fact-k">byte-identical test and selftest output</div><div class="fact-c">three isolated interpreter runs (plain, <code>-O</code>, warnings as errors) compared with <code>cmp</code> · 7 CPU unit tests · zero runtime dependencies · <a class="link ext" href="https://github.com/Moissanite-Labs/train/blob/main/Makefile" rel="noopener">source</a></div></div>
     </div>
 
     <div class="status reveal">
@@ -724,10 +724,10 @@ acc   = dp4a(u4567, x4567, acc)
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitrain" rel="noopener">Repository</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/silitrain/es_core.py" rel="noopener">es_core.py</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitrain/blob/main/tests/test_silitrain_cpu.py" rel="noopener">CPU test suite</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silitrain/issues/1" rel="noopener">Breakthrough tracker</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/train" rel="noopener">Repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/train/blob/main/silitrain/es_core.py" rel="noopener">es_core.py</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/train/blob/main/tests/test_silitrain_cpu.py" rel="noopener">CPU test suite</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/train/issues/1" rel="noopener">Breakthrough tracker</a>
     </div>
   </div>
 </section>
@@ -739,9 +739,9 @@ acc   = dp4a(u4567, x4567, acc)
         <div class="eyebrow">Layer 6 · Telemetry, host &amp; guards</div>
         <h2>A number is only as clean as its machine.</h2>
         <p class="layer-lede">A benchmark figure depends on things nobody wrote down. The GPU’s power reading behaves like a sample-and-hold at about 10 Hz, so a fault or a throttle can sit unseen for 100 ms. A desktop compositor takes a slice of an 8 GiB card. Two jobs share the GPU. Two power schedules with the same mean watts can differ widely in energy-delay product.</p>
-        <p class="layer-lede">This layer watches the machine. <code>silisense</code> specifies an error canary that the kernel checks on every token, and the controller that reads it; <code>ml-os</code> compiles the host’s configuration into a hashed artefact and leases the GPU to one job at a time; <code>weft</code> specifies the checks an adapting system must pass before it may change itself. All three are built to refuse or to flag: a run under unclean conditions is rejected or marked, never passed off as clean. The layer also publishes its failures: three falsified hypotheses and a safety gate that never binds at its default are reported here as results.</p>
+        <p class="layer-lede">This layer watches the machine. <code>sense</code> specifies an error canary that the kernel checks on every token, and the controller that reads it; <code>ml-os</code> compiles the host’s configuration into a hashed artefact and leases the GPU to one job at a time; <code>weft</code> specifies the checks an adapting system must pass before it may change itself. All three are built to refuse or to flag: a run under unclean conditions is rejected or marked, never passed off as clean. The layer also publishes its failures: three falsified hypotheses and a safety gate that never binds at its default are reported here as results.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="silisense" href="https://github.com/Moissanite-Labs/silisense" rel="noopener">silisense <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="silisense" href="https://github.com/Moissanite-Labs/sense" rel="noopener">sense <span class="meta"></span></a>
           <a class="repo-chip" data-repo="ml-os" href="https://github.com/Moissanite-Labs/ml-os" rel="noopener">ml-os <span class="meta"></span></a>
           <a class="repo-chip" data-repo="weft" href="https://github.com/Moissanite-Labs/weft" rel="noopener">weft <span class="meta"></span></a>
         </div>
@@ -750,7 +750,7 @@ acc   = dp4a(u4567, x4567, acc)
 
     <div class="split reveal">
       <div>
-        <div class="sub-head"><div class="eyebrow">6A · silisense</div><h3>A canary in the weights, checked every token</h3><p>Pure Python standard library plus one C/CUDA header. Its only output to the engine is a small, hash-pinned tuning profile.</p></div>
+        <div class="sub-head"><div class="eyebrow">6A · sense</div><h3>A canary in the weights, checked every token</h3><p>Pure Python standard library plus one C/CUDA header. Its only output to the engine is a small, hash-pinned tuning profile.</p></div>
         <ol class="moves">
           <li class="move"><span class="tag">Canary</span><h4>Sixteen weights carry their own checksum</h4><p>A block of sixteen signed 4-bit weights stores an extended Hamming <span class="tex-i">[16,11,4]</span> codeword in its least-significant bits. The kernel recomputes five parities per token: one flipped low bit is located and healed in place, two are flagged and never miscorrected. The host sees one 64-byte cache line of sixteen little-endian <code>uint32</code> words, and a clean cycle writes nothing to it.</p></li>
           <li class="move"><span class="tag">Closure</span><h4>The hole the code cannot see, counted and closed</h4><p>Parity over the low bit is blind to the other three: the plain code detects 0 of the 48 possible single flips in nibble bits 1–3. Three added checks close the gap: one folded parity bit <span class="tex-i">f=\bigoplus_j (b_{j,1}\oplus b_{j,2}\oplus b_{j,3})</span>, where <span class="tex-i">b_{j,i}</span> is bit <span class="tex-i">i</span> of weight <span class="tex-i">j</span>; a bit-plane check that rotates with the epoch (plane <span class="tex-i">e \bmod 4</span>); and a CRC-16. The folded bit and the CRC each catch all 48 on every epoch; the rotating check covers all 48 only across four consecutive epochs. The counts come from exhaustive software enumeration, not hardware fault injection.</p></li>
@@ -783,11 +783,11 @@ bursty     60, 130     1, 3/2      95       1275/8 = 159.375
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">0/48 → 48/48</div><div class="fact-k">upper-bit single faults detected, before and after the closure</div><div class="fact-c">exhaustive software enumeration on CPU; the plain code already covers 16/16 single and 120/120 double low-bit flips · <a class="link ext" href="https://github.com/Moissanite-Labs/silisense/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">0 writes</div><div class="fact-k">bus traffic from the canary on a clean cycle</div><div class="fact-c">by construction: the emitter is guarded by a fault mask; a fault cycle issues 2–4 release operations · <a class="link ext" href="https://github.com/Moissanite-Labs/silisense/blob/main/include/razor_abi_4byte_sys.h" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">5/3 vs 5,000</div><div class="fact-k">loop-rate ceiling in Hz under the lock: held power reading vs canary</div><div class="fact-c">sample rate ÷ 6 for a 10 Hz hold and a 30 kHz design cadence (a 3,000× ratio of periods, not a measured latency) · <a class="link ext" href="https://github.com/Moissanite-Labs/silisense/blob/main/silisense/razor.py" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">16/16 + 1/1</div><div class="fact-k">single faults healed and double fault flagged on a live GPU</div><div class="fact-c">companion kernel receipts on one RTX 3080 Laptop GPU; pinned by commit, not produced inside silisense · <a class="link ext" href="https://github.com/Moissanite-Labs/silisense/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">−9.30%</div><div class="fact-k">change in power-cap stall fraction with the precursor governor, against a −25% gate</div><div class="fact-c">vs no governor (−5.63% vs a duty-matched shuffled-trigger control); uncontrolled RTX 3080 laptop, 3 seeds, paired contrast uncorrected; graded falsified by the repository · <a class="link ext" href="https://github.com/Moissanite-Labs/silisense/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0/48 → 48/48</div><div class="fact-k">upper-bit single faults detected, before and after the closure</div><div class="fact-c">exhaustive software enumeration on CPU; the plain code already covers 16/16 single and 120/120 double low-bit flips · <a class="link ext" href="https://github.com/Moissanite-Labs/sense/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">0 writes</div><div class="fact-k">bus traffic from the canary on a clean cycle</div><div class="fact-c">by construction: the emitter is guarded by a fault mask; a fault cycle issues 2–4 release operations · <a class="link ext" href="https://github.com/Moissanite-Labs/sense/blob/main/include/razor_abi_4byte_sys.h" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">5/3 vs 5,000</div><div class="fact-k">loop-rate ceiling in Hz under the lock: held power reading vs canary</div><div class="fact-c">sample rate ÷ 6 for a 10 Hz hold and a 30 kHz design cadence (a 3,000× ratio of periods, not a measured latency) · <a class="link ext" href="https://github.com/Moissanite-Labs/sense/blob/main/silisense/razor.py" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">16/16 + 1/1</div><div class="fact-k">single faults healed and double fault flagged on a live GPU</div><div class="fact-c">companion kernel receipts on one RTX 3080 Laptop GPU; pinned by commit, not produced inside silisense · <a class="link ext" href="https://github.com/Moissanite-Labs/sense/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">−9.30%</div><div class="fact-k">change in power-cap stall fraction with the precursor governor, against a −25% gate</div><div class="fact-c">vs no governor (−5.63% vs a duty-matched shuffled-trigger control); uncontrolled RTX 3080 laptop, 3 seeds, paired contrast uncorrected; graded falsified by the repository · <a class="link ext" href="https://github.com/Moissanite-Labs/sense/blob/main/README.md" rel="noopener">source</a></div></div>
     </div>
 
     <div class="split flip reveal">
@@ -844,7 +844,7 @@ reject_negative_cost             cost = -1
 reject_pre_cast_radius_boundary  [0,0] → [120.0, 0.02683282]   R 120
   reject  d = 120.0000030000011, compared before the float32 cast</pre>
         <ol class="moves" style="margin-top:16px">
-          <li class="move"><span class="tag">frame64 + rollback</span><h4>Sixty-four bytes, fully specified</h4><p>The telemetry frame is sixteen little-endian float32 values, each with a named field, unit and domain. Its clock slot is relative and bounded to <span class="tex-i">2^{23}</span> s, because at a present-day Unix timestamp adjacent float32 values are 128 s apart. A companion research module checkpoints eight unit quaternions at 16 bytes each beside a 32 × 32 float32 matrix, speculates on eight branches, and accepts a restore only if the restored state hashes to the checkpoint’s SHA-256. silisense’s own 64-byte host frame avoids the same trap another way: eight <code>uint64</code> fields, time in integer nanoseconds, no floats.</p></li>
+          <li class="move"><span class="tag">frame64 + rollback</span><h4>Sixty-four bytes, fully specified</h4><p>The telemetry frame is sixteen little-endian float32 values, each with a named field, unit and domain. Its clock slot is relative and bounded to <span class="tex-i">2^{23}</span> s, because at a present-day Unix timestamp adjacent float32 values are 128 s apart. A companion research module checkpoints eight unit quaternions at 16 bytes each beside a 32 × 32 float32 matrix, speculates on eight branches, and accepts a restore only if the restored state hashes to the checkpoint’s SHA-256. sense’s own 64-byte host frame avoids the same trap another way: eight <code>uint64</code> fields, time in integer nanoseconds, no floats.</p></li>
         </ol>
       </div>
     </div>
@@ -866,16 +866,16 @@ reject_pre_cast_radius_boundary  [0,0] → [120.0, 0.02683282]   R 120
     <div class="status reveal">
       <div class="status-k">Honest status</div>
       <ul>
-        <li><strong>silisense, negative results.</strong> All three of its preregistered laptop hypotheses are reported as falsified: kernel fusion had to cut two telemetry lenses by at least 20% and one moved only −14.66%, the precursor governor cut the power-cap stall fraction by 9.30% against a 25% gate, and the anti-gaming ratchet rejected the composite autotuner’s candidates on 3 of 3 seeds. The repository also discloses that the preregistration file was first committed after the run ended.</li>
-        <li><strong>silisense, no energy claims.</strong> Recent laptop runs were uncontrolled (the machine was moved, in use or unplugged). Every power report is tagged <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code> and energy per token is not reported as a result.</li>
-        <li><strong>silisense, where its numbers come from.</strong> Canary latency and live heal-and-flag figures come from companion kernel receipts on one RTX 3080 laptop. The coverage counts are software enumeration, not fault injection. The controller’s margin and power-cap values are internal state: the only knob it emits is an inter-step cooldown, and nothing here actuates voltage or clocks. “Exact” means exact rational arithmetic with exhaustive or witness tests, not a machine-checked proof.</li>
+        <li><strong>sense, negative results.</strong> All three of its preregistered laptop hypotheses are reported as falsified: kernel fusion had to cut two telemetry lenses by at least 20% and one moved only −14.66%, the precursor governor cut the power-cap stall fraction by 9.30% against a 25% gate, and the anti-gaming ratchet rejected the composite autotuner’s candidates on 3 of 3 seeds. The repository also discloses that the preregistration file was first committed after the run ended.</li>
+        <li><strong>sense, no energy claims.</strong> Recent laptop runs were uncontrolled (the machine was moved, in use or unplugged). Every power report is tagged <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code> and energy per token is not reported as a result.</li>
+        <li><strong>sense, where its numbers come from.</strong> Canary latency and live heal-and-flag figures come from companion kernel receipts on one RTX 3080 laptop. The coverage counts are software enumeration, not fault injection. The controller’s margin and power-cap values are internal state: the only knob it emits is an inter-step cooldown, and nothing here actuates voltage or clocks. “Exact” means exact rational arithmetic with exhaustive or witness tests, not a machine-checked proof.</li>
         <li><strong>ml-os is a v0.1 seed.</strong> Live execution on the reference laptop, virtual-machine boot gates, the 15-minute 95 W thermal sweep and bare-metal installation are listed as not yet done. CI runs on hosted Linux, Windows and macOS runners, where the GPU paths are tested against synthetic <code>nvidia-smi</code> output. The repository contains no throughput numbers at all.</li>
         <li><strong>ml-os guards are cooperative.</strong> The GPU lease is a file lock: it excludes only jobs that also take the lease, and where <code>nvidia-smi</code> is absent its VRAM gates pass vacuously. Determinism zones are environment-variable requests, not a measured guarantee of bit-identical outputs.</li>
-        <li><strong>weft is early research.</strong> It makes no inference-speed claims for this stack, and its paper shows nothing on a trained network: the test cell is one 256 × 256 linear map fitted to a synthetic target. Its own README says the working hypothesis is not yet shown and that the first toy transfer run was judged confounded on independent review. The default radius never binds, the gate does not stop small targeted edits (a rank-1 overwrite of the watermark at distance 4.32 passes it; only the separate watermark check catches it), and there is no mechanised proof of the gate. The weft repository does not describe an integration with a SiliStack runtime; the manifest lists it as a specification dependency of the telemetry layer.</li>
+        <li><strong>weft is early research.</strong> It makes no inference-speed claims for this stack, and its paper shows nothing on a trained network: the test cell is one 256 × 256 linear map fitted to a synthetic target. Its own README says the working hypothesis is not yet shown and that the first toy transfer run was judged confounded on independent review. The default radius never binds, the gate does not stop small targeted edits (a rank-1 overwrite of the watermark at distance 4.32 passes it; only the separate watermark check catches it), and there is no mechanised proof of the gate. The weft repository does not describe an integration with a Stack runtime; the manifest lists it as a specification dependency of the telemetry layer.</li>
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silisense" rel="noopener">silisense</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/sense" rel="noopener">sense</a>
       <a class="btn btn-sm ext" href="https://moissanite-labs.github.io/silisense/" rel="noopener">silisense site</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/ml-os" rel="noopener">ml-os</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/ml-os/blob/main/docs/ARCHITECTURE.md" rel="noopener">ml-os architecture</a>
@@ -892,11 +892,11 @@ reject_pre_cast_radius_boundary  [0,0] → [120.0, 0.02683282]   R 120
         <div class="eyebrow">Layer 7 · Flagship runtimes</div>
         <h2>Four models run on it. Their misses are published.</h2>
         <p class="layer-lede">A codec, a kernel and a proof can each pass their own tests and still fail the only test that counts: a whole model decoding tokens on a real GPU. On an 8 GiB laptop card two costs dominate. Decoding one token streams the model’s weights through memory once, and the key/value (KV) cache, the stored attention state of every past token in every layer, grows with the context at a customary 16 bits per number.</p>
-        <p class="layer-lede">Layer 7 is where the stack is pinned together and measured. SiliQwen runs Qwen2.5-1.5B-Instruct, SiliGemma runs Gemma-4 E2B and E4B, Silqing runs the 26B-parameter looped mixture-of-experts Inkling-2-Mini, and HoloSphere is a 15M-parameter quaternion model trained from scratch. Each is a hand-written CUDA engine specialised to its model and to one GPU architecture (NVIDIA Ampere, <code>sm_86</code>). Each states its targets, then reports the ones it missed.</p>
+        <p class="layer-lede">Layer 7 is where the stack is pinned together and measured. Qwen runs Qwen2.5-1.5B-Instruct, Gemma runs Gemma-4 E2B and E4B, Qing runs the 26B-parameter looped mixture-of-experts Inkling-2-Mini, and HoloSphere is a 15M-parameter quaternion model trained from scratch. Each is a hand-written CUDA engine specialised to its model and to one GPU architecture (NVIDIA Ampere, <code>sm_86</code>). Each states its targets, then reports the ones it missed.</p>
         <div class="repo-chips">
-          <a class="repo-chip" data-repo="siliqwen" href="https://github.com/Moissanite-Labs/siliqwen" rel="noopener">siliqwen <span class="meta"></span></a>
-          <a class="repo-chip" data-repo="siligemma" href="https://github.com/Moissanite-Labs/siligemma" rel="noopener">siligemma <span class="meta"></span></a>
-          <a class="repo-chip" data-repo="silqing" href="https://github.com/Moissanite-Labs/silqing" rel="noopener">silqing <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="siliqwen" href="https://github.com/Moissanite-Labs/qwen" rel="noopener">qwen <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="siligemma" href="https://github.com/Moissanite-Labs/gemma" rel="noopener">gemma <span class="meta"></span></a>
+          <a class="repo-chip" data-repo="silqing" href="https://github.com/Moissanite-Labs/qing" rel="noopener">qing <span class="meta"></span></a>
           <a class="repo-chip" data-repo="holosphere" href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere <span class="meta"></span></a>
         </div>
       </div>
@@ -911,13 +911,13 @@ reject_pre_cast_radius_boundary  [0,0] → [120.0, 0.02683282]   R 120
 
     <div class="split reveal" style="margin-top:clamp(28px,4vw,48px)">
       <div>
-        <div class="sub-head"><div class="eyebrow">Shared mechanism 1 · the KV cache</div><h3>Three bits per cached number, attention without unpacking</h3><p>SiliQwen, SiliGemma and Silqing store keys and values with the same construction. HoloSphere keeps a fixed-size state instead and has no growing cache to compress.</p></div>
+        <div class="sub-head"><div class="eyebrow">Shared mechanism 1 · the KV cache</div><h3>Three bits per cached number, attention without unpacking</h3><p>Qwen, Gemma and Qing store keys and values with the same construction. HoloSphere keeps a fixed-size state instead and has no growing cache to compress.</p></div>
         <ol class="moves">
           <li class="move"><span class="tag">Rotate</span><h4>Flatten the vector with sign flips and additions</h4><p>Each 128-dimensional key or value head vector is multiplied by an orthogonal matrix built from the 8×8 Sylvester Hadamard matrix, the 16×16 Had.16.3 matrix from Sloane’s library and two seeded ±1 diagonals. Every entry has magnitude <span class="tex-i">1/\sqrt{128}</span>, so a spike in one coordinate is spread evenly over all 128.</p></li>
-          <li class="move"><span class="tag">Quantize</span><h4>One scale, eight fixed levels</h4><p>After rotation the coordinates are close to Gaussian, so each is snapped to the nearest of the eight Lloyd-Max levels for a unit normal (±0.2451, ±0.7560, ±1.3439, ±2.1520) under a per-vector scale refit twice by least squares. SiliQwen and SiliGemma use these textbook levels with no calibration data; the Silqing release calibrates its levels on WikiText-2 validation.</p></li>
-          <li class="move"><span class="tag">Pack</span><h4>49 bytes instead of 256</h4><p>128 three-bit codes fill 48 bytes; one 8-bit float scale makes 49. A key plus a value is 98 bytes for 256 numbers: 49/16 = 3.0625 bits each, 256/49 ≈ 5.22× smaller than BF16. On Qwen2.5-1.5B (28 layers, 2 KV heads) a cached token costs 5,488 bytes instead of 28,672. SiliGemma’s 256- and 512-dimensional heads use a larger outer Hadamard factor and land on the same 49/16.</p></li>
+          <li class="move"><span class="tag">Quantize</span><h4>One scale, eight fixed levels</h4><p>After rotation the coordinates are close to Gaussian, so each is snapped to the nearest of the eight Lloyd-Max levels for a unit normal (±0.2451, ±0.7560, ±1.3439, ±2.1520) under a per-vector scale refit twice by least squares. Qwen and Gemma use these textbook levels with no calibration data; the Qing release calibrates its levels on WikiText-2 validation.</p></li>
+          <li class="move"><span class="tag">Pack</span><h4>49 bytes instead of 256</h4><p>128 three-bit codes fill 48 bytes; one 8-bit float scale makes 49. A key plus a value is 98 bytes for 256 numbers: 49/16 = 3.0625 bits each, 256/49 ≈ 5.22× smaller than BF16. On Qwen2.5-1.5B (28 layers, 2 KV heads) a cached token costs 5,488 bytes instead of 28,672. Gemma’s 256- and 512-dimensional heads use a larger outer Hadamard factor and land on the same 49/16.</p></li>
           <li class="move"><span class="tag">Attend</span><h4>Scores are taken on the packed codes</h4><p>An orthogonal map preserves dot products. The engine rotates the query once, dots it against level × scale read straight from the packed bytes, sums the values in the rotated basis under a streaming softmax, and applies one inverse rotation to the final sum: two transforms per head per step instead of one per cached token.</p></li>
-          <li class="move"><span class="tag">SiliQwen</span><h4>The key bias costs zero stored bits</h4><p>Qwen2’s key projection carries a bias of magnitude about 5–30 that swamps a low-bit quantizer. Rotary position embedding (RoPE) is a linear map, so only the bias-free part is cached and the bias’s exact contribution to every score is recomputed on the query side. In the repo’s ablation, passkey retrieval is 40/40 with the separation and 0/40 with the bias folded into the cache.</p></li>
+          <li class="move"><span class="tag">Qwen</span><h4>The key bias costs zero stored bits</h4><p>Qwen2’s key projection carries a bias of magnitude about 5–30 that swamps a low-bit quantizer. Rotary position embedding (RoPE) is a linear map, so only the bias-free part is cached and the bias’s exact contribution to every score is recomputed on the query side. In the repo’s ablation, passkey retrieval is 40/40 with the separation and 0/40 with the bias folded into the cache.</p></li>
         </ol>
       </div>
       <div>
@@ -931,7 +931,7 @@ reject_pre_cast_radius_boundary  [0,0] → [120.0, 0.02683282]   R 120
 
     <div class="split flip reveal">
       <div>
-        <pre class="codeblock" aria-label="SiliQwen arena arithmetic and live checks"><span class="c"># SiliQwen 3.0 arena, as siliqwen/v3_kv.py computes it</span>
+        <pre class="codeblock" aria-label="Qwen arena arithmetic and live checks"><span class="c"># Qwen2.5 arena, as siliqwen/v3_kv.py computes it</span>
 <span class="c"># (MiB; every region 256-byte aligned)</span>
 fixed = weights + scale/check words
       + norms + 24 MiB scratch
@@ -955,11 +955,11 @@ position 131,071 finite, 131,072 trapped
       <div>
         <div class="sub-head"><div class="eyebrow">Shared mechanism 2 · the static arena</div><h3>One allocation, decided before the first token</h3></div>
         <ol class="moves">
-          <li class="move"><span class="tag">Layout</span><h4>Memory is a formula, not an observation</h4><p>In SiliQwen a closed-form function sums 256-byte-aligned regions: weight words, scale and check words, norms, a 24 MiB activation scratch, a 64 KiB canary region and the KV slots for batch × context. A Python copy of the formula, in exact integer arithmetic, is checked against the C++ self-test in CI. SiliGemma and Silqing pin their layouts with compile-time assertions.</p></li>
-          <li class="move"><span class="tag">Refuse</span><h4>Too big is rejected before allocation</h4><p>A request over the 5.8 GiB budget never reaches the allocator: SiliQwen accepts batch 16 at 32K tokens each and refuses batch 16 at 128K. Positions past the cache capacity are trapped instead of written (131,072 on SiliQwen and SiliGemma, 32,768 on Silqing).</p></li>
-          <li class="move"><span class="tag">Decode</span><h4>Zero bytes allocated while generating</h4><p>SiliQwen captures one decode step as a CUDA Graph, replays it 1,000 times and compares free device memory before and after: 0 B. SiliGemma records the same 0 B delta over 1,000 decode steps.</p></li>
-          <li class="move"><span class="tag">Registers</span><h4>Kernels that never touch the stack</h4><p>A Makefile audit parses the compiler’s resource report and the disassembly of every kernel and fails the build on a stack frame, a spill or more than 48 registers. SiliQwen passes on 62 of 62 kernels; HoloSphere’s 17 inference kernels stay within 40. The audit needs a local CUDA toolchain, so CI does not run it.</p></li>
-          <li class="move"><span class="tag">ECC</span><h4>Every weight word is checked as it is read</h4><p>SiliQwen, SiliGemma and HoloSphere carry a Hamming(72,64) check byte for each 64-bit weight word and recompute it with popcounts on load. One flipped bit is corrected in the register. Two set a poisoned flag in a 64-byte canary record, and the step is rolled back before a token is committed. In SiliQwen, scales and norms are covered by checksums instead. Silqing hides a [16,11,4] code in the weights’ least-significant bits, which protects that bit plane only.</p></li>
+          <li class="move"><span class="tag">Layout</span><h4>Memory is a formula, not an observation</h4><p>In Qwen a closed-form function sums 256-byte-aligned regions: weight words, scale and check words, norms, a 24 MiB activation scratch, a 64 KiB canary region and the KV slots for batch × context. A Python copy of the formula, in exact integer arithmetic, is checked against the C++ self-test in CI. Gemma and Qing pin their layouts with compile-time assertions.</p></li>
+          <li class="move"><span class="tag">Refuse</span><h4>Too big is rejected before allocation</h4><p>A request over the 5.8 GiB budget never reaches the allocator: Qwen accepts batch 16 at 32K tokens each and refuses batch 16 at 128K. Positions past the cache capacity are trapped instead of written (131,072 on Qwen and Gemma, 32,768 on Qing).</p></li>
+          <li class="move"><span class="tag">Decode</span><h4>Zero bytes allocated while generating</h4><p>Qwen captures one decode step as a CUDA Graph, replays it 1,000 times and compares free device memory before and after: 0 B. Gemma records the same 0 B delta over 1,000 decode steps.</p></li>
+          <li class="move"><span class="tag">Registers</span><h4>Kernels that never touch the stack</h4><p>A Makefile audit parses the compiler’s resource report and the disassembly of every kernel and fails the build on a stack frame, a spill or more than 48 registers. Qwen passes on 62 of 62 kernels; HoloSphere’s 17 inference kernels stay within 40. The audit needs a local CUDA toolchain, so CI does not run it.</p></li>
+          <li class="move"><span class="tag">ECC</span><h4>Every weight word is checked as it is read</h4><p>Qwen, Gemma and HoloSphere carry a Hamming(72,64) check byte for each 64-bit weight word and recompute it with popcounts on load. One flipped bit is corrected in the register. Two set a poisoned flag in a 64-byte canary record, and the step is rolled back before a token is committed. In Qwen, scales and norms are covered by checksums instead. Qing hides a [16,11,4] code in the weights’ least-significant bits, which protects that bit plane only.</p></li>
         </ol>
       </div>
     </div>
@@ -970,11 +970,11 @@ position 131,071 finite, 131,072 trapped
     </div>
     <div class="split reveal">
       <ol class="moves">
-        <li class="move"><span class="tag">siliqwen</span><h4>A dense 28-layer transformer at 4.73 bits per weight</h4><p>183 of 197 weight matrices are signed 4-bit integers with one FP16 scale per 32 columns (4.5 bits per weight); the first and last layers stay in 8-bit floating point. The container is 912,714,688 bytes. At batch 1 each activation is rounded to a 22-bit integer and split into three 8-bit limbs, so the matrix-vector products are exact integer dot products.</p></li>
-        <li class="move"><span class="tag">siligemma</span><h4>Two weight tiers, and depth that costs no cache</h4><p>The Gemma-4 E4B file keeps 226 linear layers at 4.5 bits per weight and upgrades 118 sensitivity-ranked ones to 8.5. Gemma’s upper layers read keys and values written lower down, so the E2B engine can re-run layers 25–33 at 0 bytes of extra cache. The result is mixed: two passes with a calibrated blend lower GSM8K loss (2.1174 → 2.0493 nats) but not WikiText-2, and three passes are worse than one.</p></li>
+        <li class="move"><span class="tag">qwen</span><h4>A dense 28-layer transformer at 4.73 bits per weight</h4><p>183 of 197 weight matrices are signed 4-bit integers with one FP16 scale per 32 columns (4.5 bits per weight); the first and last layers stay in 8-bit floating point. The container is 912,714,688 bytes. At batch 1 each activation is rounded to a 22-bit integer and split into three 8-bit limbs, so the matrix-vector products are exact integer dot products.</p></li>
+        <li class="move"><span class="tag">gemma</span><h4>Two weight tiers, and depth that costs no cache</h4><p>The Gemma-4 E4B file keeps 226 linear layers at 4.5 bits per weight and upgrades 118 sensitivity-ranked ones to 8.5. Gemma’s upper layers read keys and values written lower down, so the E2B engine can re-run layers 25–33 at 0 bytes of extra cache. The result is mixed: two passes with a calibrated blend lower GSM8K loss (2.1174 → 2.0493 nats) but not WikiText-2, and three passes are worse than one.</p></li>
       </ol>
       <ol class="moves">
-        <li class="move"><span class="tag">silqing</span><h4>A 26B-parameter mixture of experts on an 8 GiB card</h4><p>Inkling-2-Mini has 24 layers, a 12-layer core run three times and 128 experts per layer, 8 routed per token. The arena keeps a hot bank of experts in VRAM under a 6.200 GiB cap; the rest stay in host RAM and run on the CPU through AVX-512 kernels that use exact integer dot products and a fixed reduction order, matching their scalar reference to 0 ULP. Bytes saved by the 3-bit cache go back to hot expert slots.</p></li>
+        <li class="move"><span class="tag">qing</span><h4>A 26B-parameter mixture of experts on an 8 GiB card</h4><p>Inkling-2-Mini has 24 layers, a 12-layer core run three times and 128 experts per layer, 8 routed per token. The arena keeps a hot bank of experts in VRAM under a 6.200 GiB cap; the rest stay in host RAM and run on the CPU through AVX-512 kernels that use exact integer dot products and a fixed reduction order, matching their scalar reference to 0 ULP. Bytes saved by the 3-bit cache go back to hot expert slots.</p></li>
         <li class="move"><span class="tag">holosphere</span><h4>A state that does not grow with context</h4><p>A byte-level model with 6 layers of width 512. Each head carries 8 running unit quaternions, one 32×32 fast-weight matrix and an 8-slot key/value ring, updated every token, so decode memory is fixed: the whole inference arena is 28.98 MiB. Its 260 input vectors are computed from Hadamard sign patterns, with no stored embedding table. Held-out loss on its own byte-level corpus is 2.5345 bits per byte (8,192-byte context).</p></li>
       </ol>
     </div>
@@ -987,32 +987,32 @@ position 131,071 finite, 131,072 trapped
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><div class="fact-v">49/16 bits</div><div class="fact-k">per cached key or value number, against 16</div><div class="fact-c">3.0625 bits, exact by construction: 49 bytes per 128-dimensional head in SiliQwen and Silqing, 98 and 196 bytes for SiliGemma’s 256- and 512-dimensional heads. A storage ratio of 256/49 ≈ 5.22×, not a speed-up. <a class="link ext" href="https://github.com/Moissanite-Labs/siliqwen/blob/main/README.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">40/40 vs 0/40</div><div class="fact-k">passkey retrieval with and without key-bias separation</div><div class="fact-c">SiliQwen, 40 prompts, 3-bit cache. WikiText-2 perplexity is 10.847 with the separation and 26,464.5 with the bias folded into the cache. Author’s run on one RTX 3080 Laptop GPU. <a class="link ext" href="https://github.com/Moissanite-Labs/siliqwen/blob/main/docs/V3_REPORT.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">4,994 → 3,322 MiB</div><div class="fact-k">SiliGemma arena at 131,072 tokens, BF16 cache vs 3-bit</div><div class="fact-c">Gemma-4 E4B, batch 1: 4,994.31 and 3,322.14 MiB from the compile-time layout. The 3-bit cache costs +0.0293 nats of WikiText-2 loss against the original BF16 model. <a class="link ext" href="https://github.com/Moissanite-Labs/siligemma/blob/main/docs/V3_REPORT.md" rel="noopener">source</a></div></div>
-      <div class="fact"><div class="fact-v">+109 slots</div><div class="fact-k">hot expert slots freed by Silqing’s 3-bit cache</div><div class="fact-c">Against an FP32 cache at batch 16 with three loop passes: 1,614 experts resident in VRAM instead of 1,505, and 134.07 instead of 120.74 tok/s, still below the 155 tok/s target. Uncontrolled laptop observation, short contexts. <a class="link ext" href="https://github.com/Moissanite-Labs/silqing/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">49/16 bits</div><div class="fact-k">per cached key or value number, against 16</div><div class="fact-c">3.0625 bits, exact by construction: 49 bytes per 128-dimensional head in Qwen and Qing, 98 and 196 bytes for Gemma’s 256- and 512-dimensional heads. A storage ratio of 256/49 ≈ 5.22×, not a speed-up. <a class="link ext" href="https://github.com/Moissanite-Labs/qwen/blob/main/README.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">40/40 vs 0/40</div><div class="fact-k">passkey retrieval with and without key-bias separation</div><div class="fact-c">Qwen, 40 prompts, 3-bit cache. WikiText-2 perplexity is 10.847 with the separation and 26,464.5 with the bias folded into the cache. Author’s run on one RTX 3080 Laptop GPU. <a class="link ext" href="https://github.com/Moissanite-Labs/qwen/blob/main/docs/V3_REPORT.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">4,994 → 3,322 MiB</div><div class="fact-k">Gemma arena at 131,072 tokens, BF16 cache vs 3-bit</div><div class="fact-c">Gemma-4 E4B, batch 1: 4,994.31 and 3,322.14 MiB from the compile-time layout. The 3-bit cache costs +0.0293 nats of WikiText-2 loss against the original BF16 model. <a class="link ext" href="https://github.com/Moissanite-Labs/gemma/blob/main/docs/V3_REPORT.md" rel="noopener">source</a></div></div>
+      <div class="fact"><div class="fact-v">+109 slots</div><div class="fact-k">hot expert slots freed by Qing’s 3-bit cache</div><div class="fact-c">Against an FP32 cache at batch 16 with three loop passes: 1,614 experts resident in VRAM instead of 1,505, and 134.07 instead of 120.74 tok/s, still below the 155 tok/s target. Uncontrolled laptop observation, short contexts. <a class="link ext" href="https://github.com/Moissanite-Labs/qing/blob/main/README.md" rel="noopener">source</a></div></div>
       <div class="fact"><div class="fact-v">28.98 MiB</div><div class="fact-k">HoloSphere’s whole inference arena</div><div class="fact-c">15M-parameter model with fixed-size recurrent state; 0 B of dynamic allocation during inference; 17 of 17 inference kernels within 40 registers and 0 B of spill. Author-reported on a laptop GPU (<code>sm_86</code>). <a class="link ext" href="https://github.com/Moissanite-Labs/holosphere/blob/main/receipts/v6_silisphere/silisphere_v2_report.md" rel="noopener">source</a></div></div>
     </div>
 
     <div class="status reveal">
       <div class="status-k">Honest status</div>
       <ul>
-        <li>Every GPU number here is the author’s own run on one RTX 3080 Laptop GPU (8 GiB, <code>sm_86</code>; Silqing’s CPU path ran on the same laptop’s Core i9-11900H). CI reproduces only CPU-side checks. Throughput is tagged as an uncontrolled laptop observation, and energy and power are explicitly not claimed (the repos’ status string is <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code>).</li>
-        <li>Stated targets were missed and are published. SiliQwen: 187.90 against 190 tok/s at batch 1, 1,263.09 against 1,300 at batch 16, and a CUDA-versus-Python logit cosine of 0.9055 against a 0.9995 target. Silqing: GSM8K loss +0.0258 nats against a +0.02 target. HoloSphere’s flagship records <code>overall_pass=false</code> with 4 of 5 gate groups passing: batch-1 speed was 2,634.02 against 3,500 tok/s and training memory 4.080 against 3.50 GiB.</li>
-        <li>The compressed cache buys memory, not speed or free quality. On SiliQwen it is slower than BF16 at every measured point (45.28 against 80.75 tok/s at 16,384 tokens of context), and WikiText-2 perplexity is 10.847 against 9.708 for the dense model (10.140 with the same quantized weights and a BF16 cache). On Silqing at batch 1 it runs 36.47 against 39.34 tok/s with an FP32 cache; its batch-16 gain comes from the freed expert slots. The evaluation sets are small.</li>
-        <li>The 128K figures are layout sizes and bounds checks, not quality evaluations at that length; Qwen2.5-1.5B’s own configuration stops at 32,768 positions. The cards show the release each manifest entry pins (SiliQwen 1.0, SiliGemma 2.0, the first Silqing, HoloSphere V4/V5); the measurements quoted here come from the newer releases on each repository’s main branch.</li>
+        <li>Every GPU number here is the author’s own run on one RTX 3080 Laptop GPU (8 GiB, <code>sm_86</code>; Qing’s CPU path ran on the same laptop’s Core i9-11900H). CI reproduces only CPU-side checks. Throughput is tagged as an uncontrolled laptop observation, and energy and power are explicitly not claimed (the repos’ status string is <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code>).</li>
+        <li>Stated targets were missed and are published. Qwen: 187.90 against 190 tok/s at batch 1, 1,263.09 against 1,300 at batch 16, and a CUDA-versus-Python logit cosine of 0.9055 against a 0.9995 target. Qing: GSM8K loss +0.0258 nats against a +0.02 target. HoloSphere’s flagship records <code>overall_pass=false</code> with 4 of 5 gate groups passing: batch-1 speed was 2,634.02 against 3,500 tok/s and training memory 4.080 against 3.50 GiB.</li>
+        <li>The compressed cache buys memory, not speed or free quality. On Qwen it is slower than BF16 at every measured point (45.28 against 80.75 tok/s at 16,384 tokens of context), and WikiText-2 perplexity is 10.847 against 9.708 for the dense model (10.140 with the same quantized weights and a BF16 cache). On Qing at batch 1 it runs 36.47 against 39.34 tok/s with an FP32 cache; its batch-16 gain comes from the freed expert slots. The evaluation sets are small.</li>
+        <li>The 128K figures are layout sizes and bounds checks, not quality evaluations at that length; Qwen2.5-1.5B’s own configuration stops at 32,768 positions. The cards show the release each manifest entry pins (Qwen 1.0, Gemma 2.0, the first Qing, HoloSphere V4/V5); the measurements quoted here come from the newer releases on each repository’s main branch.</li>
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/siliqwen" rel="noopener">siliqwen</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/siligemma" rel="noopener">siligemma</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silqing" rel="noopener">silqing</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/qwen" rel="noopener">qwen</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/gemma" rel="noopener">gemma</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/qing" rel="noopener">silqing</a>
       <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere</a>
       <a class="btn btn-sm ext" href="https://moissanite-labs.github.io/holosphere/" rel="noopener">HoloSphere site</a>
-      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/SiliQwen-3.0" rel="noopener">Hugging Face · SiliQwen 3.0</a>
-      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/SiliGemma-3.0" rel="noopener">Hugging Face · SiliGemma 3.0</a>
-      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Silqing-2.0" rel="noopener">Hugging Face · Silqing 2.0</a>
-      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/SiliSphere-2.0" rel="noopener">Hugging Face · SiliSphere-2.0</a>
+      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Instruct-Ternary-MXFP8-KVCache-Hadamard-mlabs" rel="noopener">Hugging Face · Qwen 3.0</a>
+      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Gemma-4-E4B-it-Hadamard-SECDED-KVCompression-v3-mlabs" rel="noopener">Hugging Face · Gemma 3.0</a>
+      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs" rel="noopener">Hugging Face · Qing 2.0</a>
+      <a class="btn btn-sm ext" href="https://huggingface.co/ahrazzle/Holosphere-v6-Quaternion-Cayley-SECDED-mlabs" rel="noopener">Hugging Face · HoloSphere-2.0</a>
       <a class="btn btn-sm ext" href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008" rel="noopener">Flagship collection</a>
     </div>
   </div>
@@ -1026,7 +1026,7 @@ position 131,071 finite, 131,072 trapped
         <h2>One manifest. Every commit pinned. Every plan hashed.</h2>
         <p class="layer-lede">The top layer is deliberately boring software. <code>silistack</code> is a standard-library Python package with no dependencies whose only job is to make the seven layers beneath it checkable: which repositories, at which commits, in which order, verified by which commands. It never builds or downloads anything on its own. It tells you exactly what to do, and gives you a digest to prove you did the same thing as everyone else.</p>
         <div class="repo-chips">
-          <a class="repo-chip" href="https://github.com/Moissanite-Labs/silistack" rel="noopener">silistack <span class="meta">Apache-2.0 · manifest <span data-m="manifest-sha">…</span></span></a>
+          <a class="repo-chip" href="https://github.com/Moissanite-Labs/stack" rel="noopener">stack <span class="meta">Apache-2.0 · manifest <span data-m="manifest-sha">…</span></span></a>
         </div>
       </div>
     </header>
@@ -1049,7 +1049,7 @@ position 131,071 finite, 131,072 trapped
           <figcaption class="instrument-note">Each button edits a private in-memory copy of the live manifest, then runs a JavaScript port of the CLI’s validator and planner on it. Digests are real SHA-256 over the canonical encoding; changed hex digits are highlighted.</figcaption>
         </figure>
         <pre class="codeblock" style="margin-top:16px" aria-label="Quickstart commands"><span class="c"># Python 3.11+, standard library only</span>
-<span class="p">$ </span>git clone https://github.com/Moissanite-Labs/silistack.git &amp;&amp; cd silistack
+<span class="p">$ </span>git clone https://github.com/Moissanite-Labs/stack.git &amp;&amp; cd stack
 <span class="p">$ </span>python3 -m pip install --no-build-isolation --no-deps -e .
 
 <span class="p">$ </span>silistack doctor --json            <span class="c"># manifest, DAG, host tooling</span>
@@ -1075,15 +1075,15 @@ position 131,071 finite, 131,072 trapped
     <div class="status reveal">
       <div class="status-k">Honest status</div>
       <ul>
-        <li>SiliStack verifies and plans; it does not compile kernels, download weights or run models. Those steps live in the layer repositories and need their hardware.</li>
+        <li>Stack verifies and plans; it does not compile kernels, download weights or run models. Those steps live in the layer repositories and need their hardware.</li>
         <li>The manifest records each repository’s licence as declared upstream.</li>
         <li>A pinned commit proves <em>which</em> code was meant, not that it does what it says. That is what the per-layer tests, receipts and proofs are for.</li>
       </ul>
     </div>
     <div class="layer-links reveal">
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silistack" rel="noopener">Repository</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silistack/blob/main/stack_manifest.json" rel="noopener">stack_manifest.json</a>
-      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/silistack/issues/1" rel="noopener">Breakthrough tracker</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/stack" rel="noopener">Repository</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/stack/blob/main/stack_manifest.json" rel="noopener">stack_manifest.json</a>
+      <a class="btn btn-sm ext" href="https://github.com/Moissanite-Labs/stack/issues/1" rel="noopener">Breakthrough tracker</a>
     </div>
   </div>
 </section>
@@ -1208,7 +1208,7 @@ position 131,071 finite, 131,072 trapped
         <div class="atlas-body">
           <h3>Lloyd–Max codebook</h3>
           <div class="tex">c_i = \arg\min_{c}\,\Big|\frac{y_i}{s} - \mu_c\Big|, \quad \frac{3 \cdot 128 + 8}{128} = \frac{49}{16}</div>
-          <p>Eight fixed levels, optimal for a unit Gaussian, plus one scale byte per 128-value vector: 49/16 bits per number. After a flat Hadamard rotation every coordinate of a cached key or value is an equal-weight sum of all the others, close to Gaussian, so SiliQwen’s cache codec needs no calibration data.</p>
+          <p>Eight fixed levels, optimal for a unit Gaussian, plus one scale byte per 128-value vector: 49/16 bits per number. After a flat Hadamard rotation every coordinate of a cached key or value is an equal-weight sum of all the others, close to Gaussian, so Qwen’s cache codec needs no calibration data.</p>
           <div class="where"><a href="#layer-7">L7 3-bit KV cache</a></div>
         </div>
       </article>
@@ -1254,37 +1254,37 @@ position 131,071 finite, 131,072 trapped
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>SiliStack</h4>
+        <h4>Stack</h4>
         <p>The umbrella manifest, dependency planner and host doctor for the Moissanite Labs open inference stack. Apache-2.0.</p>
       </div>
       <div>
         <h4>Layers</h4>
         <ul>
-          <li><a href="https://github.com/Moissanite-Labs/silitok" rel="noopener">silitok</a> · <a href="https://github.com/Moissanite-Labs/siliquant" rel="noopener">siliquant</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/silikernels" rel="noopener">silikernels</a> · <a href="https://github.com/Moissanite-Labs/holoemit" rel="noopener">holoemit</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/sililoop" rel="noopener">sililoop</a> · <a href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/silitrain" rel="noopener">silitrain</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/silisense" rel="noopener">silisense</a> · <a href="https://github.com/Moissanite-Labs/ml-os" rel="noopener">ml-os</a> · <a href="https://github.com/Moissanite-Labs/weft" rel="noopener">weft</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/siliqwen" rel="noopener">siliqwen</a> · <a href="https://github.com/Moissanite-Labs/siligemma" rel="noopener">siligemma</a> · <a href="https://github.com/Moissanite-Labs/silqing" rel="noopener">silqing</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/tok" rel="noopener">tok</a> · <a href="https://github.com/Moissanite-Labs/quant" rel="noopener">quant</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/kernels" rel="noopener">kernels</a> · <a href="https://github.com/Moissanite-Labs/holoemit" rel="noopener">holoemit</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/loop" rel="noopener">loop</a> · <a href="https://github.com/Moissanite-Labs/holosphere" rel="noopener">holosphere</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/train" rel="noopener">train</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/sense" rel="noopener">sense</a> · <a href="https://github.com/Moissanite-Labs/ml-os" rel="noopener">ml-os</a> · <a href="https://github.com/Moissanite-Labs/weft" rel="noopener">weft</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/qwen" rel="noopener">qwen</a> · <a href="https://github.com/Moissanite-Labs/gemma" rel="noopener">gemma</a> · <a href="https://github.com/Moissanite-Labs/qing" rel="noopener">silqing</a></li>
         </ul>
       </div>
       <div>
         <h4>Layer sites</h4>
         <ul>
-          <li><a class="ext" href="https://moissanite-labs.github.io/siliquant/" rel="noopener">Siliquant working paper</a></li>
-          <li><a class="ext" href="https://moissanite-labs.github.io/silikernels/" rel="noopener">SiliKernels foundry</a></li>
+          <li><a class="ext" href="https://moissanite-labs.github.io/siliquant/" rel="noopener">Quant working paper</a></li>
+          <li><a class="ext" href="https://moissanite-labs.github.io/silikernels/" rel="noopener">Kernels foundry</a></li>
           <li><a class="ext" href="https://moissanite-labs.github.io/holosphere/" rel="noopener">HoloSphere studio</a></li>
-          <li><a class="ext" href="https://moissanite-labs.github.io/silisense/" rel="noopener">SiliSense</a></li>
+          <li><a class="ext" href="https://moissanite-labs.github.io/silisense/" rel="noopener">Sense</a></li>
         </ul>
       </div>
       <div>
         <h4>Releases</h4>
         <ul>
           <li><a class="ext" href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008" rel="noopener">Best in Class (Custom Stack)</a></li>
-          <li><a class="ext" href="https://huggingface.co/ahrazzle/SiliQwen-1.0" rel="noopener">SiliQwen 1.0</a></li>
-          <li><a class="ext" href="https://huggingface.co/ahrazzle/SiliGemma-2.0" rel="noopener">SiliGemma 2.0</a></li>
-          <li><a class="ext" href="https://huggingface.co/ahrazzle/Silqing" rel="noopener">Silqing</a></li>
-          <li><a class="ext" href="https://huggingface.co/ahrazzle/holosphere-v4-monarch2-sm86-15m" rel="noopener">HoloSphere 15M</a></li>
+          <li><a class="ext" href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-MXFP8-ZeroBackpropES-mlabs" rel="noopener">Qwen 1.0</a></li>
+          <li><a class="ext" href="https://huggingface.co/ahrazzle/Gemma-4-E2B-it-A16-BlockH4-CUDA-sm86-v2-mlabs" rel="noopener">Gemma 2.0</a></li>
+          <li><a class="ext" href="https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs" rel="noopener">Qing</a></li>
+          <li><a class="ext" href="https://huggingface.co/ahrazzle/Holosphere-v4-Monarch2-sm86-15M-mlabs" rel="noopener">HoloSphere 15M</a></li>
         </ul>
       </div>
     </div>
