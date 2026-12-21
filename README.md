@@ -1,18 +1,18 @@
 <p align="center">
-  <a href="https://moissanite-labs.github.io/silistack/">Stack Explorer (Pages)</a> |
-  <a href="https://github.com/Moissanite-Labs/silistack">GitHub</a> |
-  <a href="https://github.com/Moissanite-Labs/silistack/issues/1">Breakthrough Tracker</a> |
+  <a href="https://moissanite-labs.github.io/stack/">Stack Explorer (Pages)</a> |
+  <a href="https://github.com/Moissanite-Labs/stack">GitHub</a> |
+  <a href="https://github.com/Moissanite-Labs/stack/issues/1">Breakthrough Tracker</a> |
   <a href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008">Best in Class collection (HF)</a> |
   <a href="LICENSE">Apache-2.0 License</a>
 </p>
 
-# SiliStack (`Moissanite-Labs/silistack`)
+# Stack (`Moissanite-Labs/stack`)
 
-**SiliStack** is the top-level reproducibility manifest, dependency DAG planner, and host readiness verifier for the **Moissanite Labs** open-source LLM quantization, verified silicon kernel, recurrent dynamics, zero-backprop adaptation, and telemetry stack.
+**Stack** is the top-level reproducibility manifest, dependency DAG planner, and host readiness verifier for the **Moissanite Labs** open-source LLM quantization, verified silicon kernel, recurrent dynamics, zero-backprop adaptation, and telemetry stack.
 
 Every layer in the stack lives in a clean, non-overlapping public repository (`isPrivate == false`), connected by an acyclic dependency DAG from tokenizer invariants all the way to bare-metal Ampere `sm_86` + Intel `AVX-512` flagship runtimes and public Hugging Face releases.
 
-> **Interactive tour:** [moissanite-labs.github.io/silistack](https://moissanite-labs.github.io/silistack/) walks the stack layer by layer, with the mathematics and geometry behind each one and a live dependency map drawn from [`stack_manifest.json`](stack_manifest.json).
+> **Interactive tour:** [moissanite-labs.github.io/stack](https://moissanite-labs.github.io/stack/) walks the stack layer by layer, with the mathematics and geometry behind each one and a live dependency map drawn from [`stack_manifest.json`](stack_manifest.json).
 
 ---
 
@@ -22,15 +22,15 @@ Every layer in the stack lives in a clean, non-overlapping public repository (`i
 flowchart TD
     RAW["Upstream Checkpoints<br/>(Qwen2.5-1.5B · Gemma-4-E2B-it · Inkling-2-Mini)"] --> L1
 
-    L1["Layer 1: silitok<br/>BOS=2 Guard · Token-Weighted NLL · 262K CPU-PLE DMA"] --> L2
+    L1["Layer 1: tok<br/>BOS=2 Guard · Token-Weighted NLL · 262K CPU-PLE DMA"] --> L2
 
-    L2["Layer 2: siliquant<br/>A16 [16,11,4] SECDED · G1..G4 Gauges · QuadLPT · MXFP8 · Sloane Had.16.3 · .slqi/.slgb/.slqw"]
+    L2["Layer 2: quant<br/>A16 [16,11,4] SECDED · G1..G4 Gauges · QuadLPT · MXFP8 · Sloane Had.16.3 · .slqi/.slgb/.slqw"]
 
-    L2 --> L3A["Layer 3A: silikernels<br/><=48-reg 0-Spill sm_86 dp4a22 / IMMA K=64 / Split-K / Woodbury + AVX-512 SWAR127"]
+    L2 --> L3A["Layer 3A: kernels<br/><=48-reg 0-Spill sm_86 dp4a22 / IMMA K=64 / Split-K / Woodbury + AVX-512 SWAR127"]
     L2 --> L3B["Layer 3B: holoemit<br/>Pure-Init Lean 4.36.0 Verified Zero-Spill sm_86 PTX & AVX-512 C11 Codegen"]
     L3B --> L3A
 
-    L3A --> L4A["Layer 4A: sililoop<br/>0 B-KV Upper Loop · LoopCD-Hidden · Double-GS QR Riccati · Norm Halting · HYST_2 + ClassLRU + Monna"]
+    L3A --> L4A["Layer 4A: loop<br/>0 B-KV Upper Loop · LoopCD-Hidden · Double-GS QR Riccati · Norm Halting · HYST_2 + ClassLRU + Monna"]
     L3A --> L4B["Layer 4B: holosphere<br/>SU(2) ~ S^3 Quaternion Transport · Hillis-Steele Scan · Monarch-2 · Lean 4 Proofs"]
     L3B --> L4B
 
@@ -38,12 +38,12 @@ flowchart TD
     L2 --> L5
     L4A --> L5
     L4B --> L5
-    L5["Layer 5: silitrain<br/>0 B Backprop ES (Phi_d QMC / D4 / LOO-ROLL) · Prefix Hoisting · FT-PIWL · Calm Valves · Disjoint Eval"]
+    L5["Layer 5: train<br/>0 B Backprop ES (Phi_d QMC / D4 / LOO-ROLL) · Prefix Hoisting · FT-PIWL · Calm Valves · Disjoint Eval"]
 
     L3A --> L6
     MLOS["Layer 6B: ml-os<br/>Ring 0 Safety · gpu_lease · stamp_run"] --> L6
     WEFT["Layer 6C: weft<br/>Checked Self-Adaptation & Frame64 Specs"] --> L6
-    L6["Layer 6A: silisense<br/>Mode 1/2 Airlock · 30 kHz Razor Canary · NVML 4-Field Profiler · Single-Loader flock/PSI Guard"]
+    L6["Layer 6A: sense<br/>Mode 1/2 Airlock · 30 kHz Razor Canary · NVML 4-Field Profiler · Single-Loader flock/PSI Guard"]
 
     L1 --> L7
     L2 --> L7
@@ -52,7 +52,7 @@ flowchart TD
     L5 --> L7
     L6 --> L7
 
-    L7["Layer 7: Flagship Runtimes<br/>siliqwen · siligemma · silqing (+ holosphere 15M)"] --> HF["Public Hugging Face checkpoints<br/>ahrazzle<br/>(SiliQwen-1.0 · SiliGemma-2.0 · Silqing)"]
+    L7["Layer 7: Flagship Runtimes<br/>qwen · gemma · qing (+ holosphere 15M)"] --> HF["Public Hugging Face checkpoints<br/>ahrazzle<br/>(Qwen2.5-1.5B · Gemma-4-E2B · Inkling-2-Mini)"]
 ```
 
 ---
@@ -61,20 +61,20 @@ flowchart TD
 
 | Layer | Repository | License | Role & Non-Overlapping Boundary |
 | :---: | :--- | :--- | :--- |
-| **1** | [`Moissanite-Labs/silitok`](https://github.com/Moissanite-Labs/silitok) | `Apache-2.0` | Fail-closed `BOS=2`/chat-template contracts, Neumaier token-weighted NLL, and `262K` CPU-PLE async double-buffered DMA. |
-| **2** | [`Moissanite-Labs/siliquant`](https://github.com/Moissanite-Labs/siliquant) | `Apache-2.0` | `A_16` `[16,11,4]` SECDED lattice theory, `G1..G4` gauges, `QuadLPT-SharedNorm`, `MXFP8` cliff protection, `Sloane Had.16.3`, Pareto BPW, and `.slqi`/`.slgb`/`.slqw` wire specs. |
-| **3A** | [`Moissanite-Labs/silikernels`](https://github.com/Moissanite-Labs/silikernels) | `Apache-2.0` | `<= 48`-register `0`-spill `sm_86` CUDA/PTX (`dp4a22`, `IMMA K=64`, `Split-K BF16`, `0`-ULP `tree_reduce`, `256 B` Woodbury) and Intel `AVX-512 B*=2` `SWAR127` kernels. |
+| **1** | [`Moissanite-Labs/tok`](https://github.com/Moissanite-Labs/tok) | `Apache-2.0` | Fail-closed `BOS=2`/chat-template contracts, Neumaier token-weighted NLL, and `262K` CPU-PLE async double-buffered DMA. |
+| **2** | [`Moissanite-Labs/quant`](https://github.com/Moissanite-Labs/quant) | `Apache-2.0` | `A_16` `[16,11,4]` SECDED lattice theory, `G1..G4` gauges, `QuadLPT-SharedNorm`, `MXFP8` cliff protection, `Sloane Had.16.3`, Pareto BPW, and `.slqi`/`.slgb`/`.slqw` wire specs. |
+| **3A** | [`Moissanite-Labs/kernels`](https://github.com/Moissanite-Labs/kernels) | `Apache-2.0` | `<= 48`-register `0`-spill `sm_86` CUDA/PTX (`dp4a22`, `IMMA K=64`, `Split-K BF16`, `0`-ULP `tree_reduce`, `256 B` Woodbury) and Intel `AVX-512 B*=2` `SWAR127` kernels. |
 | **3B** | [`Moissanite-Labs/holoemit`](https://github.com/Moissanite-Labs/holoemit) | `Apache-2.0` | Pure-`Init` `Lean 4.36.0` verified zero-spill `sm_86` PTX and `AVX-512` C11 codegen & `[16,11,4]` SECDED proofs. |
-| **4A** | [`Moissanite-Labs/sililoop`](https://github.com/Moissanite-Labs/sililoop) | `Apache-2.0` | `0 B`-KV upper-layer loop, `LoopCD-Hidden` + FP32 outlier guard, Double-GS QR Riccati damper, norm-gated halting, and `HYST_2 + ClassLRU(CRF=128) + Monna 2^7` MoE cache. |
+| **4A** | [`Moissanite-Labs/loop`](https://github.com/Moissanite-Labs/loop) | `Apache-2.0` | `0 B`-KV upper-layer loop, `LoopCD-Hidden` + FP32 outlier guard, Double-GS QR Riccati damper, norm-gated halting, and `HYST_2 + ClassLRU(CRF=128) + Monna 2^7` MoE cache. |
 | **4B** | [`Moissanite-Labs/holosphere`](https://github.com/Moissanite-Labs/holosphere) | `Apache-2.0` | Intrinsic $SU(2) \cong S^3$ quaternion transformer, Hillis-Steele holonomy scan, Hopf/Beltrami/Bingham/Monarch-2, and Lean 4 formalizations. |
-| **5** | [`Moissanite-Labs/silitrain`](https://github.com/Moissanite-Labs/silitrain) | `Apache-2.0` | `0 B` backprop ES (`Plastic_PhiD_QMC`, `D_4`, `LOO-ROLL`), exact prefix hoisting, `+0 B` `FT-PIWL`, functor-adapted valves, calibration gates, and leak-safe eval harness. |
-| **6A** | [`Moissanite-Labs/silisense`](https://github.com/Moissanite-Labs/silisense) | `MIT` | Mode 1/2 privacy airlock, `30 kHz` Razor BER canary, NVML 4-field energy & thermal profiler (`UNCONTROLLED_LAPTOP_NOT_CLAIMED`), and `flock`/`O_NOFOLLOW`/PSI single-loader guard. |
+| **5** | [`Moissanite-Labs/train`](https://github.com/Moissanite-Labs/train) | `Apache-2.0` | `0 B` backprop ES (`Plastic_PhiD_QMC`, `D_4`, `LOO-ROLL`), exact prefix hoisting, `+0 B` `FT-PIWL`, functor-adapted valves, calibration gates, and leak-safe eval harness. |
+| **6A** | [`Moissanite-Labs/sense`](https://github.com/Moissanite-Labs/sense) | `MIT` | Mode 1/2 privacy airlock, `30 kHz` Razor BER canary, NVML 4-field energy & thermal profiler (`UNCONTROLLED_LAPTOP_NOT_CLAIMED`), and `flock`/`O_NOFOLLOW`/PSI single-loader guard. |
 | **6B** | [`Moissanite-Labs/ml-os`](https://github.com/Moissanite-Labs/ml-os) | `Apache-2.0` | Adaptive ML workstation safety core, atomic `gpu_lease`, Ring 0/1/2 profile compiler, and Zone-A/Zone-B provenance stamper. |
 | **6C** | [`Moissanite-Labs/weft`](https://github.com/Moissanite-Labs/weft) | `Apache-2.0` | Checked self-adaptation protocol specifications (`frame64` interfaces, invariant gates, and bounded rollback semantics). |
-| **7** | [`Moissanite-Labs/siliqwen`](https://github.com/Moissanite-Labs/siliqwen) | `Apache-2.0` | Flagship runtime for `Qwen2.5-1.5B` -> [`ahrazzle/SiliQwen-1.0`](https://huggingface.co/ahrazzle/SiliQwen-1.0). |
-| **7** | [`Moissanite-Labs/siligemma`](https://github.com/Moissanite-Labs/siligemma) | `Apache-2.0` | Flagship bare-metal `sm_86` Form B runtime for `Gemma-4-E2B-it` -> [`ahrazzle/SiliGemma-2.0`](https://huggingface.co/ahrazzle/SiliGemma-2.0). |
-| **7** | [`Moissanite-Labs/silqing`](https://github.com/Moissanite-Labs/silqing) | `Apache-2.0` | Flagship hybrid GPU+CPU MoE runtime for `Inkling-2-Mini` -> [`ahrazzle/Silqing`](https://huggingface.co/ahrazzle/Silqing). |
-| **8** | [`Moissanite-Labs/silistack`](https://github.com/Moissanite-Labs/silistack) | `Apache-2.0` | Machine-readable [`stack_manifest.json`](stack_manifest.json), topological DAG planner, host doctor, and pinned clone-plan generator. |
+| **7** | [`Moissanite-Labs/qwen`](https://github.com/Moissanite-Labs/qwen) | `Apache-2.0` | Flagship runtime for `Qwen2.5-1.5B` -> [`ahrazzle/Qwen2.5-1.5B-A16-BlockH4-MXFP8-ZeroBackpropES-mlabs`](https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-MXFP8-ZeroBackpropES-mlabs). |
+| **7** | [`Moissanite-Labs/gemma`](https://github.com/Moissanite-Labs/gemma) | `Apache-2.0` | Flagship bare-metal `sm_86` Form B runtime for `Gemma-4-E2B-it` -> [`ahrazzle/Gemma-4-E2B-it-A16-BlockH4-CUDA-sm86-v2-mlabs`](https://huggingface.co/ahrazzle/Gemma-4-E2B-it-A16-BlockH4-CUDA-sm86-v2-mlabs). |
+| **7** | [`Moissanite-Labs/qing`](https://github.com/Moissanite-Labs/qing) | `Apache-2.0` | Flagship hybrid GPU+CPU MoE runtime for `Inkling-2-Mini` -> [`ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs`](https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs). |
+| **8** | [`Moissanite-Labs/stack`](https://github.com/Moissanite-Labs/stack) | `Apache-2.0` | Machine-readable [`stack_manifest.json`](stack_manifest.json), topological DAG planner, host doctor, and pinned clone-plan generator. |
 
 ---
 
@@ -82,20 +82,20 @@ flowchart TD
 
 | Model Target | Upstream Base Checkpoint | Public Hugging Face Artifact | Reproduce Plan Command |
 | :--- | :--- | :--- | :--- |
-| **`siliqwen`** | `Qwen/Qwen2.5-1.5B` | [`ahrazzle/SiliQwen-1.0`](https://huggingface.co/ahrazzle/SiliQwen-1.0) | `silistack plan --model siliqwen` |
-| **`siligemma`** | `google/gemma-4-E2B-it` | [`ahrazzle/SiliGemma-2.0`](https://huggingface.co/ahrazzle/SiliGemma-2.0) | `silistack plan --model siligemma` |
-| **`silqing`** | `thinkingmachines/inkling-2-mini` | [`ahrazzle/Silqing`](https://huggingface.co/ahrazzle/Silqing) | `silistack plan --model silqing` |
-| **`holosphere`** | Intrinsic $SU(2)$ `15M` | [`ahrazzle/holosphere-v4-monarch2-sm86-15m`](https://huggingface.co/ahrazzle/holosphere-v4-monarch2-sm86-15m) | `silistack plan --model holosphere` |
+| **`qwen`** | `Qwen/Qwen2.5-1.5B` | [`ahrazzle/Qwen2.5-1.5B-A16-BlockH4-MXFP8-ZeroBackpropES-mlabs`](https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-MXFP8-ZeroBackpropES-mlabs) | `silistack plan --model siliqwen` |
+| **`gemma`** | `google/gemma-4-E2B-it` | [`ahrazzle/Gemma-4-E2B-it-A16-BlockH4-CUDA-sm86-v2-mlabs`](https://huggingface.co/ahrazzle/Gemma-4-E2B-it-A16-BlockH4-CUDA-sm86-v2-mlabs) | `silistack plan --model siligemma` |
+| **`qing`** | `thinkingmachines/inkling-2-mini` | [`ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs`](https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs) | `silistack plan --model silqing` |
+| **`holosphere`** | Intrinsic $SU(2)$ `15M` | [`ahrazzle/Holosphere-v4-Monarch2-sm86-15M-mlabs`](https://huggingface.co/ahrazzle/Holosphere-v4-Monarch2-sm86-15M-mlabs) | `silistack plan --model holosphere` |
 
-The Hugging Face collection that held these checkpoints has been renamed [**`Best in Class (Custom Stack)`**](https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008) and now holds newer releases. The manifest still pins the releases in the table above; the three language-model checkpoints now sit in other collections under the same account, and `ahrazzle/Silqing` redirects to `ahrazzle/SilInkling-1.0`. Moving the pins forward is tracked in [issue #1](https://github.com/Moissanite-Labs/silistack/issues/1).
+The Hugging Face collection that held these checkpoints has been renamed [**`Best in Class (Custom Stack)`**](https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008) and now holds newer releases. The manifest still pins the releases in the table above; the three language-model checkpoints now sit in other collections under the same account, and the old qing checkpoint link now resolves to `ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs`. Moving the pins forward is tracked in [issue #1](https://github.com/Moissanite-Labs/stack/issues/1).
 
 ---
 
 ## Quickstart (Pure Python 3.11+ Stdlib, Zero External Dependencies)
 
 ```bash
-git clone https://github.com/Moissanite-Labs/silistack.git
-cd silistack
+git clone https://github.com/Moissanite-Labs/stack.git
+cd stack
 
 # Optional editable install (dependencies = [])
 python3 -m pip install --no-build-isolation --no-deps -e .
